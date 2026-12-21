@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kunika &amp; Naman – Wedding</title>
+<meta name="description" content="Kunika & Naman · 8 & 9 February 2027 · Haut Monde by Rajputana, Neemrana">
+<meta property="og:title" content="Kunika & Naman – Wedding">
+<meta property="og:description" content="8 & 9 February 2027 · Haut Monde by Rajputana, Neemrana. Tap to open the palace doors ✨">
+<meta name="theme-color" content="#0b0716">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://USERNAME.github.io/REPO/">
+<meta property="og:image" content="https://USERNAME.github.io/REPO/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="defs" aria-hidden="true" focusable="false"><defs id="gdefs"></defs></svg>
+
+<!-- ===== Intro: palace doors ===== -->
+<div id="gate" role="dialog" aria-label="Wedding invitation – open the palace doors">
+  <div class="gsky"></div>
+  <div id="stage">
+    <svg id="gateBack" class="layer" viewBox="0 0 1080 1920" aria-hidden="true"></svg>
+    <div id="inside"><i></i></div>
+    <div id="doors">
+      <div class="leaf l"><svg viewBox="0 0 300 800" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+      <div class="leaf r"><svg viewBox="0 0 300 800" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+    </div>
+    <svg id="gateFront" class="layer" viewBox="0 0 1080 1920" aria-hidden="true"></svg>
+  </div>
+  <button id="openBtn" type="button"><span>Tap the doors to enter</span></button>
+</div>
+
+<header id="bar">
+  <a class="mono" href="#home" aria-label="Top">K<em>&amp;</em>N</a>
+  <nav><a href="#events">Celebrations</a><a href="#venue">Venue</a><a href="#rsvp" id="navRsvp">RSVP</a></nav>
+</header>
+
+<main id="site">
+  <section id="home" class="hero">
+    <svg id="heroArt" class="heroArt" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <canvas id="fw" class="fx" aria-hidden="true"></canvas>
+    <div class="heroTxt">
+      <p class="dv">॥ श्री गणेशाय नमः ॥</p>
+      <p class="kick">Together with their families</p>
+      <h1 class="names"><span class="foil" id="hB"></span><em>&amp;</em><span class="foil" id="hG"></span></h1>
+      <p class="kick">request the pleasure of your company</p>
+      <p class="date" id="hDate"></p>
+      <p class="place" id="hPlace"></p>
+    </div>
+    <a class="cue" href="#blessing" aria-label="Scroll down"><span></span></a>
+  </section>
+
+  <section id="blessing" class="sec velvet">
+    <svg id="ganeshArt" class="ganesh rv" viewBox="440 150 200 200" aria-hidden="true"></svg>
+    <p class="shlok rv" id="shlok"></p>
+    <div class="orn rv" aria-hidden="true"></div>
+    <p class="lede rv">With the blessings of the Almighty and our elders,<br>we joyfully invite you to celebrate the wedding of</p>
+    <h2 class="script big rv"><span class="foil" id="bB"></span></h2>
+    <p class="grand rv" id="bGrand"></p>
+    <p class="with rv">with</p>
+    <h2 class="script big rv"><span class="foil" id="bG"></span></h2>
+    <svg id="monoArt" class="mono-art rv" viewBox="60 20 370 250" aria-hidden="true"></svg>
+  </section>
+
+  <section id="union" class="sec night">
+    <p class="kick rv">Saat Phere · Saat Vachan</p>
+    <h2 class="title rv"><span class="foil">Two souls, one journey</span></h2>
+    <div class="orn rv" aria-hidden="true"></div>
+    <svg id="unionArt" class="union-art rv" viewBox="80 60 840 800" aria-hidden="true"></svg>
+    <p class="lede rv">Around the sacred fire, seven steps and seven promises.<br>Come bless the beginning of forever.</p>
+  </section>
+
+  <section id="countdown" class="sec velvet">
+    <p class="kick rv">The celebrations begin in</p>
+    <div class="cd rv">
+      <div><b id="cdD">0</b><span>Days</span></div>
+      <div><b id="cdH">00</b><span>Hours</span></div>
+      <div><b id="cdM">00</b><span>Minutes</span></div>
+      <div><b id="cdS">00</b><span>Seconds</span></div>
+    </div>
+    <p class="cdDate rv" id="cdDate"></p>
+  </section>
+
+  <section id="events" class="sec night">
+    <p class="kick rv">Join us for</p>
+    <h2 class="title rv"><span class="foil">The Celebrations</span></h2>
+    <div class="orn rv" aria-hidden="true"></div>
+    <div id="timeline"></div>
+  </section>
+
+  <section id="venue" class="sec velvet">
+    <p class="kick rv">Where it all happens</p>
+    <h2 class="title rv"><span class="foil">The Venue</span></h2>
+    <div class="orn rv" aria-hidden="true"></div>
+    <div class="vcard rv">
+      <svg id="venueArt" class="venue-art" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+      <div class="vbody">
+        <h3 id="vName"></h3>
+        <p id="vCity"></p>
+        <a class="btn" id="vMap" target="_blank" rel="noopener">Get directions</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="rsvp" class="sec night" hidden>
+    <p class="kick rv">Kindly respond</p>
+    <h2 class="title rv"><span class="foil">RSVP</span></h2>
+    <div class="orn rv" aria-hidden="true"></div>
+    <form id="rsvpForm" class="rsvp rv">
+      <label>Your name<input id="rName" type="text" autocomplete="name" placeholder="Full name"></label>
+      <label>Number of guests<select id="rCount"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></label>
+      <fieldset id="rEvents"><legend>Attending</legend></fieldset>
+      <label>Message for the family<textarea id="rNote" rows="3" placeholder="Optional"></textarea></label>
+      <a id="rSend" class="btn" target="_blank" rel="noopener">Send on WhatsApp</a>
+    </form>
+  </section>
+
+  <section id="closing" class="sec closing">
+    <svg id="closeArt" class="closeArt" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <canvas id="fw2" class="fx" aria-hidden="true"></canvas>
+    <div class="closeTxt">
+      <p class="kick rv">With love &amp; blessings</p>
+      <h2 class="script big rv" id="cNames"></h2>
+      <p class="lede rv">Your presence will make our celebration complete</p>
+      <p class="tag rv" id="cTag"></p>
+    </div>
+  </section>
+</main>
+<canvas id="dust" aria-hidden="true"></canvas>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
