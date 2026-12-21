@@ -5,220 +5,213 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const rng = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 };
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const f1 = n => +n.toFixed(1);
+const f1 = n => +(+n).toFixed(1);
 
-/* ---------- shared gradients (one hidden-but-rendered defs block) ---------- */
 $('gdefs').innerHTML = `
-<linearGradient id="G" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6420"/><stop offset=".35" stop-color="#e2bd6a"/><stop offset=".5" stop-color="#fff0c2"/><stop offset=".65" stop-color="#d9ad55"/><stop offset="1" stop-color="#7a5418"/></linearGradient>
-<linearGradient id="GV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dc9a"/><stop offset=".5" stop-color="#c99a3e"/><stop offset="1" stop-color="#8a6420"/></linearGradient>
-<linearGradient id="GH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6420"/><stop offset=".5" stop-color="#f3dc9a"/><stop offset="1" stop-color="#8a6420"/></linearGradient>
-<radialGradient id="stud" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#fff4cf"/><stop offset=".5" stop-color="#d9ad55"/><stop offset="1" stop-color="#6a4812"/></radialGradient>
-<linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2e0812"/><stop offset=".5" stop-color="#5a1728"/><stop offset="1" stop-color="#2e0812"/></linearGradient>
-<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1328"/><stop offset="1" stop-color="#1a0712"/></linearGradient>
-<linearGradient id="pill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22060f"/><stop offset=".45" stop-color="#5a1a2c"/><stop offset="1" stop-color="#22060f"/></linearGradient>
-<linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06040f"/><stop offset=".45" stop-color="#140a26"/><stop offset=".72" stop-color="#3a1638"/><stop offset=".86" stop-color="#7a2e3c"/><stop offset="1" stop-color="#c0643e"/></linearGradient>
-<radialGradient id="halo"><stop offset="0" stop-color="#ffe6a8" stop-opacity=".55"/><stop offset=".35" stop-color="#ffcf7a" stop-opacity=".18"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+<linearGradient id="G" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6420"/><stop offset=".35" stop-color="#d4ac5c"/><stop offset=".5" stop-color="#f6e2a8"/><stop offset=".65" stop-color="#c99a3e"/><stop offset="1" stop-color="#7a5418"/></linearGradient>
+<linearGradient id="GH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a77b2c"/><stop offset=".5" stop-color="#f3dc9a"/><stop offset="1" stop-color="#a77b2c"/></linearGradient>
+<linearGradient id="MR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a1530"/><stop offset=".5" stop-color="#9a2f52"/><stop offset="1" stop-color="#5a1530"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2cfd2"/><stop offset=".35" stop-color="#f6dfe0"/><stop offset=".62" stop-color="#ece3ef"/><stop offset=".8" stop-color="#f9ece6"/><stop offset="1" stop-color="#fdf3ea"/></linearGradient>
+<radialGradient id="sun"><stop offset="0" stop-color="#fffaf0" stop-opacity=".95"/><stop offset=".4" stop-color="#fff2e2" stop-opacity=".5"/><stop offset="1" stop-color="#fff2e2" stop-opacity="0"/></radialGradient>
+<linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fdf3ee" stop-opacity=".95"/></linearGradient>
+<linearGradient id="marble" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9dccf"/><stop offset=".45" stop-color="#fffaf4"/><stop offset="1" stop-color="#e2d2c4"/></linearGradient>
+<linearGradient id="marbleV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf4"/><stop offset="1" stop-color="#eadcd0"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1e4dc"/><stop offset="1" stop-color="#fbf3ec"/></linearGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ccfd3"/><stop offset=".5" stop-color="#b8dfe0"/><stop offset="1" stop-color="#7fb8c2"/></linearGradient>
+<linearGradient id="pBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f7fd0"/><stop offset=".55" stop-color="#1550a8"/><stop offset="1" stop-color="#0c2f6e"/></linearGradient>
+<linearGradient id="pTrain" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a7a5a"/><stop offset=".5" stop-color="#5f9a62"/><stop offset="1" stop-color="#8aa85a"/></linearGradient>
+<radialGradient id="eyeO"><stop offset="0" stop-color="#1a2f7a"/><stop offset=".35" stop-color="#2a63b8"/><stop offset=".55" stop-color="#9a6a2a"/><stop offset=".75" stop-color="#3f8f5a"/><stop offset="1" stop-color="#c8b55a"/></radialGradient>
+<radialGradient id="roseG" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#fbe3e6"/><stop offset=".6" stop-color="#f2b8c3"/><stop offset="1" stop-color="#e08ea2"/></radialGradient>
+<radialGradient id="roseP" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#fff2ea"/><stop offset=".6" stop-color="#f6d2c0"/><stop offset="1" stop-color="#e9ad98"/></radialGradient>
+<radialGradient id="lotusG" cx="50%" cy="80%" r="80%"><stop offset="0" stop-color="#fff4f6"/><stop offset=".6" stop-color="#f4b6c8"/><stop offset="1" stop-color="#d9789a"/></radialGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#fff3d0" stop-opacity=".8"/><stop offset=".4" stop-color="#ffe0a8" stop-opacity=".25"/><stop offset="1" stop-color="#ffe0a8" stop-opacity="0"/></radialGradient>
 <radialGradient id="fireG" cx="50%" cy="80%" r="70%"><stop offset="0" stop-color="#fff6c8"/><stop offset=".4" stop-color="#ffb43a"/><stop offset="1" stop-color="#d2401c"/></radialGradient>
-<radialGradient id="win"><stop offset="0" stop-color="#fff0b8"/><stop offset=".6" stop-color="#ffbe55"/><stop offset="1" stop-color="#e08a2a"/></radialGradient>
-<linearGradient id="fortG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1b36"/><stop offset="1" stop-color="#1c0c1e"/></linearGradient>
-<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1230"/><stop offset="1" stop-color="#07050f"/></linearGradient>
-<pattern id="jal" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#12030a"/><path d="M12 1 L23 12 L12 23 L1 12Z" fill="none" stroke="#c99a3e" stroke-width="1.4"/><circle cx="12" cy="12" r="3" fill="none" stroke="#c99a3e" stroke-width="1"/></pattern>
-<pattern id="jal2" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M17 2 C24 9 24 9 32 17 C24 25 24 25 17 32 C10 25 10 25 2 17 C10 9 10 9 17 2Z" fill="none" stroke="#d9b25c" stroke-width="1.6"/><circle cx="17" cy="17" r="4" fill="none" stroke="#d9b25c" stroke-width="1.2"/><circle cx="0" cy="0" r="3" fill="#d9b25c"/><circle cx="34" cy="0" r="3" fill="#d9b25c"/><circle cx="0" cy="34" r="3" fill="#d9b25c"/><circle cx="34" cy="34" r="3" fill="#d9b25c"/></pattern>
-<filter id="glw" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>
-<filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>`;
+<filter id="b2"><feGaussianBlur stdDeviation="2"/></filter>
+<filter id="b6"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="b14" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#7a4a4a" flood-opacity=".18"/></filter>`;
 
-/* ---------- small shared art ---------- */
-const flame = (x, y, s, o) => `<g transform="translate(${x} ${y}) scale(${s})"><circle cy="-20" r="46" fill="url(#halo)"/><g class="flick" style="--o:${o}s"><path d="M0 -46 C15 -24 13 -7 0 0 C-13 -7 -15 -24 0 -46Z" fill="url(#fireG)"/><path transform="translate(0 -3) scale(.5)" d="M0 -46 C15 -24 13 -7 0 0 C-13 -7 -15 -24 0 -46Z" fill="#fff8dc"/></g></g>`;
-const star4 = (x, y, s, o) => `<path class="tw" style="--o:${o}s" transform="translate(${x} ${y}) scale(${s})" d="M0 -12 L2.6 -2.6 L12 0 L2.6 2.6 L0 12 L-2.6 2.6 L-12 0 L-2.6 -2.6Z" fill="#fff2c8"/>`;
-function stars(seed, x0, x1, y0, y1, n) {
-  const R = rng(seed); let s = '';
-  for (let i = 0; i < n; i++) {
-    const x = f1(x0 + R() * (x1 - x0)), y = f1(y0 + Math.pow(R(), 1.4) * (y1 - y0)), r = f1(.6 + R() * 1.8);
-    s += R() < .08 ? star4(x, y, f1(.5 + R() * .5), f1(R() * 3)) : `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff6dc" opacity="${f1(.4 + R() * .6)}" ${R() < .45 ? `class="tw" style="--o:${f1(R() * 3)}s"` : ''}/>`;
-  }
-  return s;
-}
-function moon(x, y, r) {
-  return `<circle cx="${x}" cy="${y}" r="${r * 4}" fill="url(#halo)"/><mask id="mm"><rect x="${x - r * 2}" y="${y - r * 2}" width="${r * 4}" height="${r * 4}" fill="#fff"/><circle cx="${x + r * .45}" cy="${y - r * .25}" r="${r * .9}" fill="#000"/></mask><circle cx="${x}" cy="${y}" r="${r}" fill="#fff1cc" mask="url(#mm)"/>`;
-}
-function rosette(cx, cy, r, n, fill = 'url(#G)') {
-  let p = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${fill}" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="${r * .86}" fill="none" stroke="${fill}" stroke-width="1" stroke-dasharray="3 5"/>`;
-  for (let i = 0; i < n; i++) p += `<ellipse cx="${cx}" cy="${f1(cy - r * .55)}" rx="${f1(r * .12)}" ry="${f1(r * .36)}" transform="rotate(${f1(i * 360 / n)} ${cx} ${cy})" fill="${fill}" opacity=".9"/>`;
-  for (let i = 0; i < n; i++) p += `<circle cx="${cx}" cy="${f1(cy - r * .93)}" r="${f1(r * .05)}" transform="rotate(${f1((i + .5) * 360 / n)} ${cx} ${cy})" fill="${fill}"/>`;
-  return p + `<circle cx="${cx}" cy="${cy}" r="${f1(r * .26)}" fill="${fill}"/><circle cx="${cx}" cy="${cy}" r="${f1(r * .1)}" fill="#a3182f"/>`;
-}
-// multifoil (cusped) Mughal/Rajput arch: from (x0,ys) to (x1,ys), apex at (cx, ya)
+/* ---------- arch helper ---------- */
 function cuspArch(x0, x1, ys, ya, lobes = 7) {
   const cx = (x0 + x1) / 2, pts = [];
-  for (let i = 0; i <= lobes; i++) { const u = i / lobes, a = Math.PI * (1 - u), px = cx + Math.cos(a) * (x1 - x0) / 2; let py = ys - Math.sin(a) * (ys - ya); pts.push([px, py]) }
-  let d = `M${x0} ${ys}`;
+  for (let i = 0; i <= lobes; i++) { const u = i / lobes, a = Math.PI * (1 - u); pts.push([cx + Math.cos(a) * (x1 - x0) / 2, ys - Math.sin(a) * (ys - ya)]) }
+  let d = `M${f1(x0)} ${f1(ys)}`;
   for (let i = 1; i < pts.length; i++) { const [x, y] = pts[i], ch = Math.hypot(x - pts[i - 1][0], y - pts[i - 1][1]); d += ` A${f1(ch * .58)} ${f1(ch * .58)} 0 0 1 ${f1(x)} ${f1(y)}` }
-  return d;
+  return { d, pts };
 }
-// onion dome chhatri
-function chhatri(x, y, w, fill = 'url(#fortG)', trim = '#d9b25c', lit = true) {
-  const h = w * 1.05, ph = w * .55;
-  return `<g>
-  <path d="M${x - w * .5} ${y - ph} Q${x - w * .62} ${y - ph - h * .55} ${x} ${y - ph - h} Q${x + w * .62} ${y - ph - h * .55} ${x + w * .5} ${y - ph}Z" fill="${fill}"/>
-  <path d="M${x} ${y - ph - h} l0 ${-w * .3}" stroke="${trim}" stroke-width="${f1(w * .05)}"/><circle cx="${x}" cy="${f1(y - ph - h - w * .32)}" r="${f1(w * .06)}" fill="${trim}"/>
-  <rect x="${x - w * .58}" y="${y - ph - w * .06}" width="${w * 1.16}" height="${f1(w * .08)}" fill="${trim}" opacity=".85"/>
-  ${lit ? `<rect x="${x - w * .42}" y="${y - ph + w * .04}" width="${w * .84}" height="${ph - w * .06}" fill="url(#win)" opacity=".85"/>` : ''}
-  <rect x="${x - w * .5}" y="${y - ph}" width="${f1(w * .1)}" height="${ph}" fill="${fill}"/><rect x="${x + w * .4}" y="${y - ph}" width="${f1(w * .1)}" height="${ph}" fill="${fill}"/><rect x="${x - w * .05}" y="${y - ph}" width="${f1(w * .1)}" height="${ph}" fill="${fill}"/>
-  <rect x="${x - w * .6}" y="${y - w * .05}" width="${w * 1.2}" height="${f1(w * .1)}" fill="${fill}"/></g>`;
+function rosette(cx, cy, r, n, fill = 'url(#G)', core = '#a3182f') {
+  let p = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${fill}" stroke-width="2"/>`;
+  for (let i = 0; i < n; i++) p += `<ellipse cx="${cx}" cy="${f1(cy - r * .55)}" rx="${f1(r * .12)}" ry="${f1(r * .36)}" transform="rotate(${f1(i * 360 / n)} ${cx} ${cy})" fill="${fill}" opacity=".9"/>`;
+  return p + `<circle cx="${cx}" cy="${cy}" r="${f1(r * .24)}" fill="${fill}"/><circle cx="${cx}" cy="${cy}" r="${f1(r * .1)}" fill="${core}"/>`;
 }
-const crenel = (x0, x1, y, h, fill) => { let s = ''; for (let x = x0; x < x1 - 4; x += h * 2.2) s += `<path d="M${f1(x)} ${y} l0 ${-h * .6} q${h * .55} ${-h * .7} ${h * 1.1} 0 l0 ${h * .6}Z" fill="${fill}"/>`; return s };
 
-/* ---------- palace door leaf ---------- */
-function doorLeaf() {
-  let s = `<rect width="300" height="800" fill="url(#wood)"/>`;
-  for (let i = 0; i < 9; i++) s += `<line x1="${30 + i * 30}" y1="0" x2="${32 + i * 30}" y2="800" stroke="#000" stroke-opacity=".12" stroke-width="1"/>`;
-  s += `<rect x="7" y="7" width="286" height="786" fill="none" stroke="url(#GV)" stroke-width="7"/><rect x="20" y="20" width="260" height="760" fill="none" stroke="#d9b25c" stroke-opacity=".55" stroke-width="1.5"/>`;
-  s += `<path d="M40 300 L40 140 C40 80 90 46 150 40 C210 46 260 80 260 140 L260 300Z" fill="url(#jal)" stroke="url(#G)" stroke-width="4"/>
-  <path d="M60 290 L60 146 C60 96 100 66 150 60 C200 66 240 96 240 146 L240 290" fill="none" stroke="#d9b25c" stroke-opacity=".5" stroke-width="1.5"/>`;
-  s += `<rect x="40" y="330" width="220" height="230" rx="6" fill="#2a0712" stroke="url(#G)" stroke-width="3"/>${rosette(150, 445, 86, 16)}`;
-  s += `<rect x="40" y="592" width="220" height="168" rx="6" fill="#2a0712" stroke="url(#G)" stroke-width="3"/><path d="M150 610 L232 676 L150 742 L68 676Z" fill="none" stroke="url(#G)" stroke-width="3"/><path d="M150 636 L200 676 L150 716 L100 676Z" fill="url(#G)" opacity=".85"/><circle cx="150" cy="676" r="9" fill="#a3182f"/>`;
-  for (const y of [315, 576, 778]) for (let x = 40; x <= 260; x += 27.5) s += `<circle cx="${x}" cy="${y}" r="6.5" fill="url(#stud)"/>`;
-  for (const x of [26, 274]) for (let y = 40; y <= 760; y += 40) s += `<circle cx="${x}" cy="${y}" r="4.5" fill="url(#stud)"/>`;
-  s += `<g><circle cx="272" cy="455" r="15" fill="url(#stud)"/><circle cx="272" cy="455" r="6" fill="#6a4812"/><g class="swing" style="--o:.4s"><circle cx="272" cy="482" r="21" fill="none" stroke="url(#G)" stroke-width="5.5"/></g></g>`;
+/* ---------- flora ---------- */
+const LEAF = ['#7f9c6e', '#93ad7f', '#a8bf92', '#6e8c62'];
+function leaf(x, y, a, s, c) { return `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)}) scale(${f1(s)})"><path d="M0 0 Q12 -9 26 0 Q12 9 0 0Z" fill="${c}"/><path d="M1 0 L23 0" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/></g>` }
+function rose(x, y, r, pal = 'url(#roseG)', dark = '#c96f86') {
+  let s = `<g transform="translate(${f1(x)} ${f1(y)})">`;
+  for (let i = 0; i < 6; i++) s += `<ellipse cx="0" cy="${f1(-r * .55)}" rx="${f1(r * .55)}" ry="${f1(r * .5)}" transform="rotate(${i * 60 + 15})" fill="${pal}"/>`;
+  s += `<circle r="${f1(r * .72)}" fill="${pal}"/><path d="M${f1(-r * .15)} 0 a${f1(r * .16)} ${f1(r * .16)} 0 1 1 ${f1(r * .32)} 0 a${f1(r * .3)} ${f1(r * .3)} 0 1 1 ${f1(-r * .6)} 0 a${f1(r * .46)} ${f1(r * .46)} 0 1 1 ${f1(r * .9)} ${f1(r * .1)}" fill="none" stroke="${dark}" stroke-width="${f1(Math.max(.8, r * .07))}" stroke-linecap="round" opacity=".75"/>`;
+  return s + `</g>`;
+}
+function wisteria(x, y, len, seed, o = 0) {
+  const R = rng(seed); let s = `<g class="swing" style="--o:${f1(o)}s"><path d="M${x} ${y} q${f1(R() * 10 - 5)} ${len * .5} ${f1(R() * 8 - 4)} ${len}" stroke="#8aa070" stroke-width="1.2" fill="none"/>`;
+  const n = Math.round(len / 7);
+  for (let i = 0; i < n; i++) {
+    const u = i / n, w = (1 - u) * 13 + 3, cy = y + u * len;
+    for (let k = 0; k < 3; k++) s += `<circle cx="${f1(x + (R() - .5) * w * 2)}" cy="${f1(cy + R() * 5)}" r="${f1(2.2 + (1 - u) * 2.6 * R() + 1)}" fill="${['#c9b2dd', '#b59bd0', '#e0d2ec', '#a98cc6'][Math.floor(R() * 4)]}"/>`;
+  }
+  return s + `</g>`;
+}
+function bush(x, y, w, seed, roseFill = 'url(#roseG)') { // rose bush cluster
+  const R = rng(seed); let s = '';
+  for (let i = 0; i < 26; i++) { const a = R() * Math.PI, rr = R() * w; s += leaf(x + Math.cos(a) * rr - w * .1, y - Math.sin(a) * rr * .8, R() * 360, .8 + R() * .9, LEAF[i % 4]) }
+  for (let i = 0; i < 9; i++) { const a = .2 + R() * 2.7, rr = R() * w * .8; s += rose(x + Math.cos(a) * rr, y - Math.sin(a) * rr * .7, 9 + R() * 11, R() < .35 ? 'url(#roseP)' : roseFill) }
+  for (let i = 0; i < 8; i++) s += `<circle cx="${f1(x + (R() - .5) * w * 2)}" cy="${f1(y - R() * w * .8)}" r="${f1(2 + R() * 2)}" fill="#fff" opacity=".9"/>`;
   return s;
 }
+function lotus(x, y, s) {
+  return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f1(s)})"><ellipse cx="14" cy="6" rx="34" ry="9" fill="#7fa36a"/><ellipse cx="14" cy="5" rx="30" ry="7" fill="#9bbd83"/>
+  <path d="M0 0 C-22 -6 -26 -22 -18 -30 C-8 -20 -4 -10 0 0Z" fill="url(#lotusG)"/><path d="M0 0 C22 -6 26 -22 18 -30 C8 -20 4 -10 0 0Z" fill="url(#lotusG)"/>
+  <path d="M0 0 C-12 -12 -10 -32 0 -42 C10 -32 12 -12 0 0Z" fill="url(#lotusG)"/><path d="M0 0 C-16 -8 -18 -26 -8 -36 C-4 -22 -2 -12 0 0Z" fill="#f7c9d6"/><path d="M0 0 C16 -8 18 -26 8 -36 C4 -22 2 -12 0 0Z" fill="#f7c9d6"/></g>`;
+}
 
-/* ---------- gate scene ---------- */
-function gateBack() {
-  let s = `<rect x="-1000" y="-200" width="3080" height="900" fill="url(#nsky)" opacity=".0"/>`;
-  s += stars(7, -1700, 2780, 0, 620, 260) + moon(905, 165, 40);
-  // side wings
-  for (const side of [-1, 1]) {
-    const x0 = side < 0 ? -1800 : 960, x1 = side < 0 ? 120 : 2880;
-    s += `<rect x="${x0}" y="770" width="${x1 - x0}" height="1150" fill="url(#wall)"/>${crenel(x0, x1, 770, 30, '#3b1328')}`;
-    for (let k = 0; k < 12; k++) {
-      const wx = side < 0 ? 40 - k * 150 : 1040 + k * 150;
-      s += `<path d="${cuspArch(wx - 34, wx + 34, 960, 900, 5)} L${wx + 34} 1060 L${wx - 34} 1060Z" fill="url(#win)" opacity="${k % 3 === 1 ? .35 : .8}" class="tw" style="--o:${k * .7}s;animation-duration:${4 + k}s"/>
-      <path d="${cuspArch(wx - 44, wx + 44, 960, 892, 5)}" fill="none" stroke="#d9b25c" stroke-opacity=".45" stroke-width="3"/><rect x="${wx - 50}" y="1060" width="100" height="10" fill="#d9b25c" opacity=".45"/>`;
+/* ---------- peacock (facing right, feet at 0,0) ---------- */
+function peacock(seed) {
+  const R = rng(seed); let s = '<g class="tail">';
+  // flowing train down-left
+  for (let i = 0; i < 11; i++) {
+    const a = -.35 + i * .1, L = 330 + R() * 70, ex = -40 - Math.cos(a) * L, ey = -96 + Math.sin(a + .55) * L * .55;
+    const mx = (ex - 40) / 2, my = (ey - 96) / 2 - 30;
+    s += `<path d="M-36 -104 Q${f1(mx)} ${f1(my - 10)} ${f1(ex)} ${f1(ey)}" stroke="url(#pTrain)" stroke-width="${f1(16 - i * .6)}" stroke-linecap="round" fill="none" opacity=".92"/>`;
+    s += `<path d="M-36 -104 Q${f1(mx)} ${f1(my - 10)} ${f1(ex)} ${f1(ey)}" stroke="#d8d28a" stroke-width="1" stroke-dasharray="2 7" fill="none" opacity=".7"/>`;
+    for (const u of [.55, .78, 1]) {
+      const t = u, px = (1 - t) * (1 - t) * -36 + 2 * (1 - t) * t * mx + t * t * ex, py = (1 - t) * (1 - t) * -104 + 2 * (1 - t) * t * (my - 10) + t * t * ey, sc = .55 + u * .55;
+      s += `<ellipse cx="${f1(px)}" cy="${f1(py)}" rx="${f1(11 * sc)}" ry="${f1(8 * sc)}" fill="url(#eyeO)"/><ellipse cx="${f1(px)}" cy="${f1(py)}" rx="${f1(4 * sc)}" ry="${f1(3.2 * sc)}" fill="#0f1f5a"/>`;
     }
   }
-  // central gate tower
-  s += `<rect x="110" y="480" width="860" height="1440" fill="url(#wall)"/>${crenel(110, 970, 480, 34, '#3b1328')}`;
-  s += `<rect x="110" y="474" width="860" height="8" fill="#d9b25c" opacity=".55"/>`;
-  s += chhatri(150, 480, 92, '#3b1328') + chhatri(930, 480, 92, '#3b1328');
-  // stone courses
-  for (let y = 560; y < 1600; y += 52) s += `<line x1="110" y1="${y}" x2="970" y2="${y}" stroke="#000" stroke-opacity=".14"/>`;
+  s += '</g>';
+  // legs
+  s += `<path d="M-6 -70 L-10 -2 M10 -70 L14 -2" stroke="#9a8a7a" stroke-width="4" stroke-linecap="round"/><path d="M-22 0 L0 0 M2 0 L26 0" stroke="#9a8a7a" stroke-width="3" stroke-linecap="round"/>`;
+  // body + wing
+  s += `<ellipse cx="-6" cy="-104" rx="54" ry="34" transform="rotate(-16 -6 -104)" fill="url(#pBlue)"/>`;
+  s += `<path d="M-46 -116 C-20 -132 20 -126 30 -106 C12 -96 -24 -92 -52 -100Z" fill="#c9a77a"/><path d="M-40 -110 C-16 -118 10 -116 22 -106" stroke="#8a6a4a" stroke-width="1.2" fill="none"/><path d="M-42 -103 C-18 -108 6 -106 18 -100" stroke="#8a6a4a" stroke-width="1.2" fill="none"/>`;
+  // neck + head (bobs)
+  s += `<g class="headb" style="--o:${f1(R() * 3)}s"><path d="M10 -118 C34 -150 18 -196 32 -236 L50 -232 C42 -196 62 -150 34 -104Z" fill="url(#pBlue)"/>
+  <circle cx="42" cy="-240" r="13" fill="#1f62c0"/><path d="M53 -244 L70 -238 L53 -234Z" fill="#c8b8a0"/><path d="M38 -246 C44 -250 50 -248 52 -243 C46 -244 42 -243 38 -246Z" fill="#fff"/><circle cx="46" cy="-243" r="2" fill="#111"/>
+  ${[-14, -6, 2, 10, 18].map((d, k) => `<line x1="40" y1="-252" x2="${f1(36 + d * .9)}" y2="${f1(-282 + Math.abs(d) * .4)}" stroke="#1f62c0" stroke-width="1.3"/><circle cx="${f1(36 + d * .9)}" cy="${f1(-284 + Math.abs(d) * .4)}" r="3.4" fill="#2a8fd0"/>`).join('')}</g>`;
   return s;
 }
-function toran(x0, x1, y) {
-  let s = `<path d="M${x0} ${y} Q${(x0 + x1) / 2} ${y + 26} ${x1} ${y}" fill="none" stroke="#d9b25c" stroke-width="3"/>`;
-  const n = 15;
-  for (let i = 0; i <= n; i++) {
-    const u = i / n, x = x0 + (x1 - x0) * u, yy = y + 26 * 4 * u * (1 - u) / 2 * 2;
-    s += i % 2 ? `<g class="swing" style="--o:${f1(i * .23)}s"><path d="M${f1(x)} ${f1(yy)} q-11 26 0 62 q11 -36 0 -62Z" fill="#3f7a3a"/><path d="M${f1(x)} ${f1(yy + 4)} l0 52" stroke="#6aa25a" stroke-width="1.2"/></g>`
-      : `<g class="swing" style="--o:${f1(i * .19)}s"><line x1="${f1(x)}" y1="${f1(yy)}" x2="${f1(x)}" y2="${f1(yy + 64)}" stroke="#c99a3e" stroke-width="1.5"/>${[0, 1, 2].map(j => `<circle cx="${f1(x)}" cy="${f1(yy + 12 + j * 20)}" r="${9 - j}" fill="${j % 2 ? '#ffc23a' : '#f2811d'}"/>`).join('')}</g>`;
+
+/* ---------- fountain (base at 0,0) ---------- */
+function fountain() {
+  let s = `<ellipse cx="0" cy="0" rx="120" ry="22" fill="#e4d4c6"/>`;
+  s += `<path d="M-46 0 C-40 -40 -26 -70 -22 -110 L22 -110 C26 -70 40 -40 46 0Z" fill="url(#marble)"/>`;
+  s += `<ellipse cx="0" cy="-112" rx="150" ry="26" fill="#e8dacd"/><path d="M-150 -112 Q-140 -82 0 -78 Q140 -82 150 -112Z" fill="url(#marble)"/><ellipse cx="0" cy="-114" rx="138" ry="20" fill="#b7dde0"/>`;
+  s += `<path d="M-20 -118 C-16 -150 -12 -175 -10 -200 L10 -200 C12 -175 16 -150 20 -118Z" fill="url(#marble)"/>`;
+  s += `<ellipse cx="0" cy="-202" rx="78" ry="15" fill="#e8dacd"/><path d="M-78 -202 Q-70 -184 0 -182 Q70 -184 78 -202Z" fill="url(#marble)"/><ellipse cx="0" cy="-204" rx="70" ry="11" fill="#b7dde0"/>`;
+  s += `<path d="M-8 -206 L-6 -250 L6 -250 L8 -206Z" fill="url(#marble)"/><ellipse cx="0" cy="-252" rx="18" ry="6" fill="#efe3d8"/><path d="M-6 -256 Q0 -276 6 -256Z" fill="#efe3d8"/>`;
+  // water jets & sheets
+  let w = '';
+  for (const sx of [-1, 1]) {
+    w += `<path class="flow" style="--o:${sx * .2}s" d="M0 -270 C${sx * 30} -320 ${sx * 60} -260 ${sx * 72} -206" stroke="#e8f6f7" stroke-width="3" fill="none" opacity=".95"/>`;
+    w += `<path class="flow" style="--o:${sx * .4}s" d="M0 -270 C${sx * 18} -300 ${sx * 38} -260 ${sx * 44} -208" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>`;
+    w += `<path class="flow" style="--o:.3s" d="M${sx * 76} -200 C${sx * 92} -180 ${sx * 120} -150 ${sx * 140} -116" stroke="#e6f5f6" stroke-width="4" fill="none" opacity=".85"/>`;
+    w += `<path class="flow" style="--o:.1s" d="M${sx * 146} -110 C${sx * 160} -80 ${sx * 168} -40 ${sx * 172} -6" stroke="#e6f5f6" stroke-width="5" fill="none" opacity=".75"/>`;
   }
+  w += `<path class="flow" d="M0 -258 L0 -300" stroke="#fff" stroke-width="3" opacity=".9"/>`;
+  for (let i = 0; i < 8; i++) w += `<circle class="drop" style="--o:${f1(i * .17)}s" cx="${f1(-120 + i * 34)}" cy="-100" r="2" fill="#fff"/>`;
+  return s + w;
+}
+
+/* ---------- balustrade ---------- */
+function balustrade(x0, x1, y) {
+  let s = `<rect x="${x0}" y="${y + 98}" width="${x1 - x0}" height="20" fill="url(#marbleV)"/>`;
+  for (let x = x0 + 8; x < x1; x += 30) s += `<path d="M${x} ${y + 26} q-7 10 -3 22 q-8 14 -3 30 q-5 10 -2 20 l16 0 q3 -10 -2 -20 q5 -16 -3 -30 q4 -12 -3 -22Z" fill="url(#marble)"/>`;
+  for (let x = x0; x < x1; x += 300) s += `<rect x="${x - 4}" y="${y + 6}" width="34" height="112" fill="url(#marble)"/><rect x="${x - 10}" y="${y}" width="46" height="12" fill="#f4ebe2"/>`;
+  s += `<rect x="${x0}" y="${y + 6}" width="${x1 - x0}" height="22" fill="url(#marbleV)"/><rect x="${x0}" y="${y + 26}" width="${x1 - x0}" height="3" fill="#d9c6b6"/>`;
   return s;
 }
-function lantern(x, y, len, o) {
-  return `<g class="swing" style="--o:${o}s"><line x1="${x}" y1="${y}" x2="${x}" y2="${y + len}" stroke="#c99a3e" stroke-width="2"/>
-  <g transform="translate(${x} ${y + len})"><circle cy="46" r="70" fill="url(#halo)"/><path d="M-10 0 L10 0 L16 14 L-16 14Z" fill="url(#G)"/><path d="M-24 14 Q-30 46 -18 78 L18 78 Q30 46 24 14Z" fill="url(#win)" opacity=".95"/><path d="M-24 14 Q-30 46 -18 78 L18 78 Q30 46 24 14Z" fill="url(#jal2)" opacity=".7"/><path d="M-24 14 Q-30 46 -18 78 L18 78 Q30 46 24 14Z" fill="none" stroke="url(#G)" stroke-width="3"/><path d="M-20 78 L20 78 L10 92 L-10 92Z" fill="url(#G)"/><line x1="0" y1="92" x2="0" y2="112" stroke="#c99a3e" stroke-width="2"/><circle cy="116" r="5" fill="#a3182f"/></g></g>`;
+
+/* ---------- butterflies ---------- */
+function butterfly(x, y, c, o) {
+  return `<g class="bfly" style="--o:${o}s"><g transform="translate(${x} ${y})"><path class="wing" d="M0 0 C-14 -16 -24 -6 -18 4 C-22 12 -10 16 0 4Z" fill="${c}"/><path class="wing r" d="M0 0 C14 -16 24 -6 18 4 C22 12 10 16 0 4Z" fill="${c}"/><line x1="0" y1="-4" x2="0" y2="8" stroke="#5a3a4a" stroke-width="1.6"/></g></g>`;
 }
-function deepstambh(x, y) { // tall brass lamp stand with tiers of flames
-  let s = `<g><ellipse cx="${x}" cy="${y}" rx="52" ry="12" fill="#000" opacity=".35"/><path d="M${x - 40} ${y} L${x + 40} ${y} L${x + 22} ${y - 26} L${x - 22} ${y - 26}Z" fill="url(#G)"/><rect x="${x - 7}" y="${y - 300}" width="14" height="276" fill="url(#GH)"/>`;
-  [[y - 300, 46], [y - 230, 60], [y - 160, 74]].forEach(([ty, w], k) => {
-    s += `<path d="M${x - w} ${ty} Q${x} ${ty + 26} ${x + w} ${ty} Z" fill="url(#G)"/>`;
-    for (let i = -2; i <= 2; i++) s += flame(f1(x + i * w * .42), f1(ty - 2 + Math.abs(i) * 2), .42, f1(k * .3 + i * .17));
+
+/* ---------- full balcony scene; width W units, height 1600 ---------- */
+function balconyScene(W, opt = {}) {
+  const H = 1600, cx = W / 2, R = rng(opt.seed || 3), ph = Math.min(340, W * .43), fs = Math.min(1, W / 880), pk = Math.min(270, W * .28);
+  let s = `<rect width="${W}" height="${H}" fill="url(#sky)"/><circle cx="${cx}" cy="820" r="560" fill="url(#sun)"/>`;
+  // clouds
+  for (let i = 0; i < Math.ceil(W / 260); i++) { const x = R() * W, y = 180 + R() * 520, w = 120 + R() * 160; s += `<g class="cloud" style="--o:${f1(-R() * 60)}s" filter="url(#b14)" opacity=".85"><ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(w)}" ry="${f1(w * .22)}" fill="#fff"/><ellipse cx="${f1(x + w * .35)}" cy="${f1(y - w * .12)}" rx="${f1(w * .55)}" ry="${f1(w * .2)}" fill="#fff"/></g>` }
+  // birds
+  for (let i = 0; i < 4; i++) { const x = cx - 200 + R() * 420, y = 560 + R() * 160; s += `<path d="M${f1(x - 9)} ${f1(y)} q5 -6 9 0 q4 -6 9 0" stroke="#9a7480" stroke-width="1.6" fill="none"/>` }
+  // mountains (3 layers)
+  [[760, 200, '#e8c9d4', 11], [840, 160, '#dbb5c8', 12], [910, 120, '#cfa6bf', 13]].forEach(([base, amp, col, sd]) => {
+    const Rm = rng(sd); let d = `M0 ${base + 120}`; let x = -60;
+    while (x < W + 120) { const nx = x + 120 + Rm() * 160, py = base - Rm() * amp; d += ` Q${f1(x + (nx - x) * .5)} ${f1(py - amp * .35)} ${f1(nx)} ${f1(base + 40 - Rm() * 50)}`; x = nx }
+    s += `<path d="${d} L${W} 1100 L0 1100Z" fill="${col}"/>`;
   });
-  s += flame(x, y - 318, .55, .2);
-  return s + '</g>';
-}
-function gateFront() {
-  let s = '';
-  // tympanum jaali above the doors + its inner glow
-  s += `<path d="${cuspArch(250, 830, 822, 570, 9)} Z" fill="url(#jal)"/><path id="tymGlow" d="${cuspArch(250, 830, 822, 570, 9)} Z" fill="#ffcf7a" opacity="0" style="mix-blend-mode:screen"/>`;
-  s += `<path d="${cuspArch(250, 830, 822, 570, 9)}" fill="none" stroke="url(#G)" stroke-width="5"/>`;
-  s += `<rect x="248" y="812" width="584" height="14" fill="url(#GH)"/>`;
-  s += rosette(540, 700, 64, 12);
-  // outer arch frame
-  for (const [a, b] of [[178, 250], [830, 902]]) {
-    s += `<rect x="${a}" y="822" width="${b - a}" height="778" fill="url(#pill)"/><rect x="${a}" y="822" width="${b - a}" height="778" fill="none" stroke="url(#GV)" stroke-width="3"/>`;
-    for (let k = 1; k < 4; k++) s += `<line x1="${a + k * (b - a) / 4}" y1="850" x2="${a + k * (b - a) / 4}" y2="1560" stroke="#d9b25c" stroke-opacity=".5" stroke-width="1.5"/>`;
-    s += `<rect x="${a - 10}" y="812" width="${b - a + 20}" height="26" fill="url(#G)"/><rect x="${a - 12}" y="1572" width="${b - a + 24}" height="30" fill="url(#G)"/>`;
-    s += rosette((a + b) / 2, 1200, 22, 8);
+  s += `<rect x="0" y="820" width="${W}" height="260" fill="url(#mist)"/>`;
+  // garden trees behind balustrade
+  for (const side of [-1, 1]) for (let i = 0; i < Math.ceil(W / 90); i++) {
+    const x = side < 0 ? cx - 330 - R() * (cx + 50) : cx + 330 + R() * (cx + 50), y = 930 + R() * 120, r = 40 + R() * 60;
+    s += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${['#b3c9a3', '#9fb98f', '#c4d6b5', '#8faa82'][i % 4]}" filter="url(#b6)" opacity=".92"/>`;
   }
-  s += `<path d="${cuspArch(178, 902, 822, 500, 9)}" fill="none" stroke="url(#G)" stroke-width="12"/><path d="${cuspArch(160, 920, 822, 478, 9)}" fill="none" stroke="#d9b25c" stroke-opacity=".5" stroke-width="2"/>`;
-  // apex finial + bells
-  s += `<g transform="translate(540 486)"><path d="M0 -60 C18 -40 18 -18 0 0 C-18 -18 -18 -40 0 -60Z" fill="url(#G)"/><circle cy="-26" r="7" fill="#a3182f"/></g>`;
-  for (const bx of [330, 750]) s += `<g class="swing" style="--o:${bx / 300}s"><line x1="${bx}" y1="${bx < 540 ? 620 : 620}" x2="${bx}" y2="700" stroke="#c99a3e" stroke-width="2"/><path d="M${bx - 14} 726 Q${bx - 14} 700 ${bx} 698 Q${bx + 14} 700 ${bx + 14} 726Z" fill="url(#G)"/><circle cx="${bx}" cy="730" r="4" fill="#8a6420"/></g>`;
-  s += toran(250, 830, 828);
-  s += lantern(86, 720, 150, .2) + lantern(994, 720, 150, 1.1);
-  // steps
-  s += `<path d="M-1800 1600 L2880 1600 L2880 1920 L-1800 1920Z" fill="#1a0711"/>`;
-  [[160, 920, 1600, 40], [100, 980, 1640, 46], [-1800, 2880, 1686, 234]].forEach(([a, b, y, h], k) => { s += `<rect x="${a}" y="${y}" width="${b - a}" height="${h}" fill="${['#3a1224', '#2d0d1c', '#210914'][k]}"/><rect x="${a}" y="${y}" width="${b - a}" height="3" fill="#d9b25c" opacity=".55"/>` });
-  // rangoli
-  s += `<g transform="translate(540 1810) scale(1 .34)" opacity=".95">${rosette(0, 0, 150, 16, '#e2a53a')}<circle r="170" fill="none" stroke="#c0392b" stroke-width="6"/><circle r="186" fill="none" stroke="#e2a53a" stroke-width="3" stroke-dasharray="8 10"/></g>`;
-  const R = rng(3);
-  for (let i = 0; i < 30; i++) s += `<ellipse cx="${f1(-200 + R() * 1480)}" cy="${f1(1700 + R() * 200)}" rx="${f1(5 + R() * 4)}" ry="${f1(3 + R() * 2)}" fill="${['#f2811d', '#ffc23a', '#c0392b', '#f06292'][i % 4]}" opacity=".85" style="transform-box:fill-box;transform-origin:center;rotate:${f1(R() * 180)}deg"/>`;
-  s += deepstambh(110, 1640) + deepstambh(970, 1640);
-  // headline
-  s += `<text x="540" y="148" text-anchor="middle" class="gtext" style="--d:.3s;font:600 34px 'Noto Serif Devanagari',serif;fill:#d9b25c">॥ श्री गणेशाय नमः ॥</text>
-  <text x="540" y="218" text-anchor="middle" class="gtext" style="--d:.7s;font:700 25px Cinzel,serif;letter-spacing:9px;fill:#f3dc9a">THE WEDDING CELEBRATION OF</text>
-  <text x="540" y="338" text-anchor="middle" class="gtext" filter="url(#glw)" style="--d:1.1s;font:400 118px 'Great Vibes',cursive;fill:url(#G)">${esc(D.bride)} <tspan style="font-size:84px">&amp;</tspan> ${esc(D.groom)}</text>
-  <text x="540" y="408" text-anchor="middle" class="gtext" style="--d:1.6s;font:700 27px Cinzel,serif;letter-spacing:6px;fill:#f6ead0">${esc(D.dates.toUpperCase())}</text>`;
+  for (const x of [cx - 460, cx - 380, cx + 390, cx + 470, cx - 900, cx + 900]) s += `<ellipse cx="${f1(x)}" cy="930" rx="26" ry="120" fill="#86a47c" opacity=".85" filter="url(#b2)"/>`;
+  // balustrade + terrace floor
+  s += balustrade(0, W, 1010);
+  s += `<rect x="0" y="1128" width="${W}" height="${H - 1128}" fill="url(#floor)"/>`;
+  for (let i = -14; i <= 14; i++) s += `<line x1="${f1(cx + i * 30)}" y1="1128" x2="${f1(cx + i * 240)}" y2="${H}" stroke="#e2cfc2" stroke-width="1.2"/>`;
+  for (const y of [1180, 1250, 1340, 1460]) s += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="#e8d8cc" stroke-width="1.2"/>`;
+  // pool (scaled up a little on wide screens)
+  const g = clamp(W / 1500, 1, 1.45);
+  s += `<g transform="translate(${cx} 1450) scale(${f1(g)}) translate(${-cx} -1450)">`;
+  const pool = (h, y0, y1, yb) => `M${f1(cx - h)} ${y0 + 48} Q${f1(cx - h)} ${y0} ${f1(cx - h + 70)} ${y0} L${f1(cx + h - 70)} ${y0} Q${f1(cx + h)} ${y0} ${f1(cx + h)} ${y0 + 48} Q${f1(cx + h)} ${y1} ${cx} ${yb} Q${f1(cx - h)} ${y1} ${f1(cx - h)} ${y0 + 48}Z`;
+  s += `<path d="${pool(ph, 1238, 1440, 1450)}" fill="#efe3d8"/><path d="${pool(ph - 18, 1252, 1428, 1436)}" fill="url(#water)"/>`;
+  for (let i = 0; i < 5; i++) s += `<ellipse class="ripple" style="--o:${f1(i * .8)}s" cx="${f1(cx - ph * .6 + i * ph * .3)}" cy="${f1(1330 + (i % 2) * 40)}" rx="40" ry="8" fill="none" stroke="#fff" stroke-width="1.5"/>`;
+  s += `<path d="M${f1(cx - ph * .7)} 1270 L${f1(cx + ph * .7)} 1270" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>`;
+  s += `<g transform="translate(${cx} 1336) scale(${f1(fs)})">${fountain()}</g>`;
+  s += lotus(cx - ph * .68, 1372, .9) + lotus(cx + ph * .62, 1392, .8) + lotus(cx - ph * .35, 1414, .65) + lotus(cx + ph * .35, 1420, .6) + lotus(cx + ph * .8, 1330, .55);
+  s += `</g>`;
+  // peacocks
+  s += `<g transform="translate(${f1(cx - pk * g)} 1510) scale(${f1(g)})">${peacock(5)}</g><g transform="translate(${f1(cx + pk * g)} 1510) scale(${f1(-g)} ${f1(g)})">${peacock(9)}</g>`;
+  // butterflies
+  s += butterfly(cx - 160, 760, '#f3a9c0', 0) + butterfly(cx + 140, 690, '#c9b2dd', -5) + butterfly(cx + 40, 900, '#f6c48a', -9);
+  // foreground arch frame
+  const pw = Math.min(90, W * .1), ys = opt.archY || 520, a = cuspArch(pw, W - pw, ys, 60, W > 1400 ? 11 : 7);
+  s += `<path d="${a.d} L${W} ${ys} L${W} 0 L0 0 L0 ${ys}Z" fill="url(#marbleV)" filter="url(#soft)"/>`;
+  s += `<path d="${a.d}" fill="none" stroke="url(#G)" stroke-width="5"/><path d="${cuspArch(pw + 14, W - pw - 14, ys + 6, 76, W > 1400 ? 11 : 7).d}" fill="none" stroke="#e2cfbf" stroke-width="2"/>`;
+  for (const [x0] of [[0], [W - pw]]) s += `<rect x="${f1(x0)}" y="${ys}" width="${f1(pw)}" height="${H - ys}" fill="url(#marble)" filter="url(#soft)"/><rect x="${f1(x0 + pw * .18)}" y="${ys + 40}" width="${f1(pw * .64)}" height="${H - ys - 80}" fill="none" stroke="#e2cfbf" stroke-width="2"/><rect x="${f1(x0 - 4)}" y="${ys - 6}" width="${f1(pw + 8)}" height="18" fill="url(#GH)"/>`;
+  // vines, roses, wisteria along the arch
+  const P = a.pts, Rv = rng(opt.seed2 || 21);
+  for (let i = 0; i < P.length - 1; i++) {
+    const [x0, y0] = P[i], [x1, y1] = P[i + 1];
+    for (let k = 0; k < 6; k++) { const u = Rv(), x = x0 + (x1 - x0) * u, y = y0 + (y1 - y0) * u + 8; s += leaf(x, y, Rv() * 360, .7 + Rv() * .7, LEAF[k % 4]) }
+  }
+  const wN = Math.max(6, Math.round(W / 70));
+  for (let i = 0; i < wN; i++) { const u = (i + .5) / wN; const ang = Math.PI * (1 - u); const x = cx + Math.cos(ang) * (W / 2 - pw), y = ys - Math.sin(ang) * (ys - 60) + 14; if (Rv() < .8) s += wisteria(f1(x), f1(y), 70 + Rv() * (u > .2 && u < .8 ? 70 : 170), i * 7 + 3, Rv() * 4) }
+  for (let i = 0; i < P.length; i++) { const [x, y] = P[i]; if (i % 2 === 0 || i === P.length - 1) s += rose(x, y + 4, 14 + Rv() * 8, Rv() < .5 ? 'url(#roseP)' : 'url(#roseG)') }
+  s += bush(pw * .6, ys + 10, 90, 31) + bush(W - pw * .6, ys + 10, 90, 37);
+  s += bush(20, H - 20, 200, 41) + bush(W - 20, H - 20, 200, 47);
   return s;
 }
 function NK(fill) { return `<g fill="${fill}"><path d="M134 40 C104 40 84 52 80 72 C76 92 92 104 106 98 C118 93 116 78 106 78 C100 78 97 84 100 88" fill="none" stroke="${fill}" stroke-width="3.2" stroke-linecap="round"/><path d="M134 38 C110 37 90 44 82 60 C96 48 114 44 134 44 Z"/><rect x="148" y="42" width="5" height="198"/><rect x="128" y="236" width="46" height="4"/><rect x="128" y="38" width="42" height="5"/><path d="M150 40 L182 40 L268 240 L236 240 Z"/><rect x="262" y="40" width="5" height="200"/><rect x="246" y="38" width="38" height="5"/><path d="M263 150 L266 155 L344 44 L339 40 Z"/><rect x="324" y="38" width="38" height="5"/><path d="M270 132 C292 160 304 208 332 238 C352 260 384 272 412 254 C390 266 362 258 344 236 C322 210 306 168 288 128 Z"/></g>` }
 function ganesha(x = 540, y = 262, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-  <path d="M-26 -66 L-18 -84 L-9 -70 L0 -92 L9 -70 L18 -84 L26 -66Z" fill="url(#G)"/><rect x="-28" y="-68" width="56" height="9" rx="3" fill="url(#G)"/><circle cx="0" cy="-92" r="4" fill="#c23a3a"/>
-  <path d="M-24 -54 C-64 -66 -92 -30 -82 4 C-74 30 -42 34 -26 12 C-34 4 -36 -16 -24 -30Z" fill="#f6e8cc" stroke="url(#G)" stroke-width="4"/>
-  <path d="M24 -54 C64 -66 92 -30 82 4 C74 30 42 34 26 12 C34 4 36 -16 24 -30Z" fill="#f6e8cc" stroke="url(#G)" stroke-width="4"/>
-  <path d="M-58 -24 C-62 -6 -54 8 -40 12 M58 -24 C62 -6 54 8 40 12" stroke="#e6cf9c" stroke-width="3" fill="none"/>
-  <path d="M-26 -58 Q0 -66 26 -58 L22 -10 Q14 6 10 22 L-10 22 Q-14 6 -22 -10Z" fill="url(#G)"/>
-  <path d="M0 -10 C-6 14 -12 34 0 50 C10 62 28 58 26 44 C24 34 12 36 14 46" fill="none" stroke="url(#G)" stroke-width="13" stroke-linecap="round"/>
+  <path d="M-26 -66 L-18 -84 L-9 -70 L0 -92 L9 -70 L18 -84 L26 -66Z" fill="url(#MR)"/><rect x="-28" y="-68" width="56" height="9" rx="3" fill="url(#MR)"/><circle cx="0" cy="-92" r="4" fill="#c23a3a"/>
+  <path d="M-24 -54 C-64 -66 -92 -30 -82 4 C-74 30 -42 34 -26 12 C-34 4 -36 -16 -24 -30Z" fill="#fff6f2" stroke="url(#MR)" stroke-width="4"/>
+  <path d="M24 -54 C64 -66 92 -30 82 4 C74 30 42 34 26 12 C34 4 36 -16 24 -30Z" fill="#fff6f2" stroke="url(#MR)" stroke-width="4"/>
+  <path d="M-58 -24 C-62 -6 -54 8 -40 12 M58 -24 C62 -6 54 8 40 12" stroke="#c98aa0" stroke-width="3" fill="none"/>
+  <path d="M-26 -58 Q0 -66 26 -58 L22 -10 Q14 6 10 22 L-10 22 Q-14 6 -22 -10Z" fill="url(#MR)"/>
+  <path d="M0 -10 C-6 14 -12 34 0 50 C10 62 28 58 26 44 C24 34 12 36 14 46" fill="none" stroke="url(#MR)" stroke-width="13" stroke-linecap="round"/>
   <path d="M-10 -36 Q0 -30 10 -36" stroke="#9a6a2a" stroke-width="2.5" fill="none"/><circle cx="0" cy="-46" r="4.5" fill="#c23a3a"/>
-  <path d="M-58 76 Q-28 58 0 70 Q28 58 58 76" fill="none" stroke="url(#G)" stroke-width="4"/><path d="M-36 82 Q0 70 36 82" fill="none" stroke="url(#G)" stroke-width="2.5"/></g>`;
-}
-
-/* ---------- night fort (Neemrana-style terraced palace) ---------- */
-function fort(seed, cx, base, sc = 1, reflect = false) {
-  const R = rng(seed), tiers = [[860, 118], [660, 104], [470, 94], [272, 82]];
-  let s = `<g transform="translate(${cx} ${base}) scale(${sc})">`, y = 0, win = '', glow = '', lights = '';
-  tiers.forEach(([w, h], k) => {
-    const top = y - h, x0 = -w / 2;
-    s += `<rect x="${x0}" y="${top}" width="${w}" height="${h}" fill="url(#fortG)"/><rect x="${x0}" y="${top}" width="${w * .18}" height="${h}" fill="#000" opacity=".18"/>${crenel(x0, -x0, top, 16, '#3a1b36')}`;
-    // bastions at the ends
-    for (const bx of [x0 - 10, -x0 + 10]) s += `<rect x="${bx - 26}" y="${top - 22}" width="52" height="${h + 22}" rx="6" fill="#2a1430"/>${chhatri(bx, top - 22, 44 - k * 3, '#2a1430', '#c99a3e', R() < .7)}`;
-    const n = Math.floor((w - 80) / 46);
-    for (let i = 0; i < n; i++) {
-      const wx = x0 + 40 + (i + .5) * (w - 80) / n, wy = top + h * .32, lit = R() < .78;
-      const d = `${cuspArch(f1(wx - 11), f1(wx + 11), f1(wy + 10), f1(wy - 2), 3)} L${f1(wx + 11)} ${f1(wy + 34)} L${f1(wx - 11)} ${f1(wy + 34)}Z`;
-      if (lit) { glow += `<path d="${d}" fill="#ffb84a"/>`; win += `<path d="${d}" fill="url(#win)" ${R() < .3 ? `class="tw" style="--o:${f1(R() * 4)}s;animation-duration:${f1(3 + R() * 4)}s"` : ''}/>` }
-      else win += `<path d="${d}" fill="#140812"/>`;
-    }
-    for (let lx = x0 + 6; lx < -x0; lx += 17) lights += `<circle cx="${f1(lx)}" cy="${f1(top - 3)}" r="2.3" fill="#ffe7a0" ${R() < .5 ? `class="tw" style="--o:${f1(R() * 3)}s;animation-duration:2s"` : ''}/>`;
-    y = top;
-  });
-  s += chhatri(0, y, 96, '#2a1430', '#d9b25c') + chhatri(-90, y, 56, '#2a1430', '#c99a3e') + chhatri(90, y, 56, '#2a1430', '#c99a3e');
-  s += `<g filter="url(#blur8)" opacity=".75">${glow}</g>${win}${reflect ? '' : lights}</g>`;
-  return s;
-}
-// full night landscape; width spans -600..1680, height H, water from wy
-function nightScene(H, wy, opt = {}) {
-  let s = `<rect x="-600" y="0" width="2280" height="${H}" fill="url(#nsky)"/>`;
-  s += stars(opt.seed || 11, -600, 1680, 0, wy - 420, 220) + moon(opt.mx || 880, opt.my || 190, 42);
-  s += `<path d="M-600 ${wy - 260} Q-300 ${wy - 360} 0 ${wy - 250} Q260 ${wy - 330} 540 ${wy - 300} Q860 ${wy - 360} 1100 ${wy - 250} Q1400 ${wy - 340} 1680 ${wy - 270} L1680 ${wy} L-600 ${wy}Z" fill="#231231"/>`;
-  s += `<path d="M-600 ${wy - 120} Q-200 ${wy - 200} 120 ${wy - 110} Q540 ${wy - 200} 960 ${wy - 110} Q1300 ${wy - 190} 1680 ${wy - 120} L1680 ${wy} L-600 ${wy}Z" fill="#170b1f"/>`;
-  const f = fort(opt.fseed || 5, 540, wy, opt.fs || 1);
-  s += f;
-  s += `<rect x="-600" y="${wy}" width="2280" height="${H - wy}" fill="url(#water)"/>`;
-  s += `<clipPath id="wclip${wy}"><rect x="-600" y="${wy}" width="2280" height="${H - wy}"/></clipPath><g clip-path="url(#wclip${wy})"><g transform="translate(0 ${wy * 2}) scale(1 -1)" opacity=".32" filter="url(#blur3)">${fort(opt.fseed || 5, 540, wy, opt.fs || 1, true)}</g></g>`;
-  const R = rng(4);
-  for (let i = 0; i < 22; i++) { const x = f1(-300 + R() * 1680), yy = f1(wy + 10 + R() * (H - wy - 20)); s += `<line class="ripple" style="--o:${f1(R() * 4)}s" x1="${x}" y1="${yy}" x2="${f1(x + 30 + R() * 60)}" y2="${yy}" stroke="#ffcf7a" stroke-opacity="${f1(.12 + R() * .25)}" stroke-width="2"/>` }
-  s += `<rect x="-600" y="${wy - 2}" width="2280" height="3" fill="#ffcf7a" opacity=".18"/>`;
-  return s;
+  <path d="M-58 76 Q-28 58 0 70 Q28 58 58 76" fill="none" stroke="url(#MR)" stroke-width="4"/><path d="M-36 82 Q0 70 36 82" fill="none" stroke="url(#MR)" stroke-width="2.5"/></g>`;
 }
 
 /* ---------- mandap + couple (gold silhouettes) ---------- */
 function groom() {
-  return `<g fill="url(#G)">
+  return `<g fill="url(#MR)">
   <path d="M-16 -150 L0 -150 L-18 -8 L-32 -8Z"/><path d="M4 -150 L20 -150 L28 -8 L14 -8Z"/>
   <path d="M-34 -10 L-14 -10 L-12 0 L-40 0 Q-52 -3 -46 -12 Q-42 -8 -34 -10Z"/><path d="M12 -10 L32 -10 L34 0 L8 0Z"/>
   <path d="M-22 -338 Q0 -346 24 -334 C34 -296 36 -246 38 -210 C46 -170 58 -138 64 -112 Q0 -100 -62 -112 C-54 -140 -44 -172 -38 -210 C-38 -250 -38 -296 -22 -338Z"/>
@@ -231,28 +224,28 @@ function groom() {
   <path d="M14 -332 C40 -300 47 -250 45 -198 L36 -196 C36 -250 30 -296 8 -326Z"/></g>
   <circle cx="-4" cy="-413" r="4" fill="#b3203a"/>
   <path d="M-19 -334 C-30 -298 -20 -268 -2 -268 C11 -273 15 -300 15 -330" fill="none" stroke="#f2811d" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 6"/>
-  <path d="M-38 -312 L-44 -150" fill="none" stroke="#5a1424" stroke-width="2" stroke-dasharray="2 10"/><path d="M-60 -122 Q0 -110 62 -122" fill="none" stroke="#5a1424" stroke-width="2.5"/><path d="M-56 -134 Q0 -122 58 -134" fill="none" stroke="#5a1424" stroke-width="1.2" stroke-dasharray="2 5"/><path d="M-38 -212 Q0 -204 38 -212" fill="none" stroke="#5a1424" stroke-width="2"/>`;
+  <path d="M-38 -312 L-44 -150" fill="none" stroke="#e8c26a" stroke-width="2" stroke-dasharray="2 10"/><path d="M-60 -122 Q0 -110 62 -122" fill="none" stroke="#e8c26a" stroke-width="2.5"/><path d="M-56 -134 Q0 -122 58 -134" fill="none" stroke="#e8c26a" stroke-width="1.2" stroke-dasharray="2 5"/><path d="M-38 -212 Q0 -204 38 -212" fill="none" stroke="#e8c26a" stroke-width="2"/>`;
 }
 function bride() {
-  return `<g fill="url(#G)">
+  return `<g fill="url(#MR)">
   <path d="M-30 -212 C-52 -150 -82 -70 -106 -4 Q0 8 106 -4 C84 -70 54 -150 30 -212Z"/>
   <path d="M-20 -292 Q0 -300 20 -290 L28 -210 L-28 -210Z"/>
   <rect x="-7" y="-314" width="13" height="22"/>
   <path d="M9 -352 C24 -348 27 -328 20 -316 L5 -310 C-5 -308 -12 -310 -15 -314 L-17 -319 L-20 -322 L-18 -326 L-23 -332 L-17 -339 L-18 -346 C-14 -353 0 -356 9 -352Z"/>
   <path d="M-23 -345 C-22 -364 -6 -374 10 -372 C31 -368 41 -342 43 -300 C47 -250 63 -200 78 -146 L60 -142 C46 -194 31 -240 23 -296 C21 -322 13 -342 -5 -352 C-14 -354 -20 -350 -23 -345Z"/>
   <path d="M-16 -288 L-6 -284 L-22 -238 L-38 -228 L-42 -236 L-30 -248Z"/><circle cx="-38" cy="-232" r="6"/></g>
-  <path d="M-96 -22 Q0 -10 96 -22" fill="none" stroke="#5a1424" stroke-width="3"/><path d="M-90 -36 Q0 -24 90 -36" fill="none" stroke="#5a1424" stroke-width="1.5" stroke-dasharray="3 5"/>
-  <path d="M-62 -110 Q0 -100 62 -110" fill="none" stroke="#5a1424" stroke-width="1.5" stroke-dasharray="2 6"/>
+  <path d="M-96 -22 Q0 -10 96 -22" fill="none" stroke="#e8c26a" stroke-width="3"/><path d="M-90 -36 Q0 -24 90 -36" fill="none" stroke="#e8c26a" stroke-width="1.5" stroke-dasharray="3 5"/>
+  <path d="M-62 -110 Q0 -100 62 -110" fill="none" stroke="#e8c26a" stroke-width="1.5" stroke-dasharray="2 6"/>
   <circle cx="-18" cy="-349" r="3" fill="#b3203a"/><circle cx="-24" cy="-326" r="6" fill="none" stroke="#fff0c2" stroke-width="1.5"/><circle cx="7" cy="-318" r="3.5" fill="#fff0c2"/>`;
 }
 function unionArt() {
   let s = `<circle cx="500" cy="690" r="330" fill="url(#halo)"/>`;
   // platform
-  s += `<rect x="140" y="780" width="720" height="22" fill="#3a0d1f" stroke="url(#G)" stroke-width="2"/><rect x="110" y="802" width="780" height="26" fill="#2a0915" stroke="url(#G)" stroke-width="2"/>`;
+  s += `<rect x="140" y="780" width="720" height="22" fill="#f1e1d4" stroke="url(#G)" stroke-width="2"/><rect x="110" y="802" width="780" height="26" fill="#e9d4c3" stroke="url(#G)" stroke-width="2"/>`;
   // canopy
   const roof = `M150 332 Q160 240 320 218 Q420 198 470 130 Q500 104 530 130 Q580 198 680 218 Q840 240 850 332Z`;
-  s += `<g class="draw"><path pathLength="1" d="${roof}" fill="#3a0b1c" stroke="url(#G)" stroke-width="4"/>`;
-  for (const x of [190, 810]) s += `<rect pathLength="1" x="${x - 13}" y="332" width="26" height="448" fill="#2a0712" stroke="url(#G)" stroke-width="3"/>`;
+  s += `<g class="draw"><path pathLength="1" d="${roof}" fill="#f3d3da" stroke="url(#G)" stroke-width="4"/>`;
+  for (const x of [190, 810]) s += `<rect pathLength="1" x="${x - 13}" y="332" width="26" height="448" fill="#fbf3ec" stroke="url(#G)" stroke-width="3"/>`;
   s += `</g>`;
   for (const x of [190, 810]) { for (let y = 380; y < 780; y += 70) s += `<rect x="${x - 17}" y="${y}" width="34" height="10" rx="3" fill="url(#G)"/>`; s += `<rect x="${x - 24}" y="322" width="48" height="18" fill="url(#G)"/><rect x="${x - 22}" y="766" width="44" height="16" fill="url(#G)"/>` }
   for (let x = 150; x < 850; x += 25) s += `<path d="M${x} 332 a12.5 12.5 0 0 0 25 0" fill="url(#G)"/>`;
@@ -270,7 +263,7 @@ function unionArt() {
   s += `<path d="M396 602 Q505 700 614 563" fill="none" stroke="#c0392b" stroke-width="7"/><path d="M396 602 Q505 700 614 563" fill="none" stroke="#ffd27a" stroke-width="1.5" stroke-dasharray="4 5"/>`;
   s += `<g transform="translate(360 780) scale(.9)">${groom()}</g><g transform="translate(650 780) scale(.95)">${bride()}</g>`;
   // havan kund + fire
-  s += `<path d="M440 780 L560 780 L548 738 L452 738Z" fill="#2a0712" stroke="url(#G)" stroke-width="3"/><rect x="446" y="730" width="108" height="10" fill="url(#G)"/>`;
+  s += `<path d="M440 780 L560 780 L548 738 L452 738Z" fill="#fbf3ec" stroke="url(#G)" stroke-width="3"/><rect x="446" y="730" width="108" height="10" fill="url(#G)"/>`;
   s += `<g transform="translate(500 734)"><circle cy="-30" r="90" fill="url(#halo)"/>
   <g class="flick" style="--o:.1s"><path d="M0 -96 C26 -60 34 -26 0 0 C-34 -26 -26 -60 0 -96Z" fill="url(#fireG)"/></g>
   <g class="flick" style="--o:.35s"><path transform="translate(-24 0) scale(.6)" d="M0 -96 C26 -60 34 -26 0 0 C-34 -26 -26 -60 0 -96Z" fill="url(#fireG)"/></g>
@@ -281,30 +274,6 @@ function unionArt() {
   return s;
 }
 
-/* ---------- royal elephant (gold, facing right) ---------- */
-function elephant() {
-  let s = `<g fill="url(#G)">
-  <path d="M-150 -176 C-168 -146 -168 -116 -160 -92 L-154 -92 C-158 -120 -156 -148 -142 -172Z"/><path d="M-166 -98 l12 0 l2 18 l-16 0Z" fill="#8a6420"/>
-  <rect x="-132" y="-130" width="40" height="126" rx="10"/><rect x="-84" y="-130" width="40" height="126" rx="10"/>
-  <rect x="40" y="-130" width="40" height="126" rx="10"/><rect x="88" y="-140" width="40" height="136" rx="10"/>
-  <ellipse cx="-22" cy="-172" rx="138" ry="90"/>
-  <circle cx="108" cy="-202" r="66"/><circle cx="124" cy="-240" r="36"/>
-  <path d="M146 -250 C180 -258 192 -292 184 -334 C181 -350 196 -358 206 -342 C224 -300 214 -232 160 -196Z" class="trunk"/>
-  </g>
-  <path d="M150 -186 C170 -176 192 -176 206 -192 C192 -170 168 -165 145 -173Z" fill="#fff6dc"/>
-  <path d="M80 -232 C40 -238 30 -170 56 -140 C76 -128 98 -150 98 -182Z" fill="url(#G)" stroke="#8a6420" stroke-width="2.5"/>
-  <path d="M74 -214 C56 -206 52 -172 66 -154" fill="none" stroke="#8a6420" stroke-width="1.5"/>
-  <circle cx="136" cy="-218" r="4.5" fill="#3a0b1c"/>
-  <path d="M-124 -238 C-60 -266 40 -266 84 -246 L90 -138 L-130 -138Z" fill="#6a1426" stroke="url(#G)" stroke-width="3"/>
-  <path d="M-112 -230 C-56 -252 34 -252 74 -236 L78 -150 L-118 -150Z" fill="none" stroke="#d9b25c" stroke-width="1.5" stroke-dasharray="3 5"/>
-  ${rosette(-20, -194, 30, 10)}`;
-  for (let x = -128; x < 90; x += 16) s += `<path d="M${x} -138 a8 8 0 0 0 16 0" fill="url(#G)"/><line x1="${x + 8}" y1="-130" x2="${x + 8}" y2="-118" stroke="#d9b25c" stroke-width="1.5"/><circle cx="${x + 8}" cy="-116" r="2.5" fill="#c0392b"/>`;
-  s += `<path d="M108 -270 C132 -272 154 -262 164 -238 L154 -204 L128 -224Z" fill="#6a1426" stroke="url(#G)" stroke-width="2"/>`;
-  for (const [x, y] of [[126, -260], [140, -248], [150, -232], [134, -236]]) s += `<circle cx="${x}" cy="${y}" r="3" fill="#fff0c2"/>`;
-  for (const x of [-112, -64, 60, 108]) s += `<rect x="${x - 20}" y="-30" width="40" height="7" fill="#6a1426"/><rect x="${x - 20}" y="-20" width="40" height="3" fill="#6a1426"/>`;
-  s += chhatri(-20, -258, 94, 'url(#G)', '#fff0c2', false).replace(/fill="url\(#G\)"/g, 'fill="url(#G)" stroke="#8a6420" stroke-width="1"');
-  return s;
-}
 
 /* ---------- event icons (gold line art that draws itself) ---------- */
 const P = (d, extra = '') => `<path pathLength="1" d="${d}" ${extra}/>`;
@@ -315,54 +284,38 @@ const ICON = {
     for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, x = f1(Math.cos(a) * 40), y = f1(-10 + Math.sin(a) * 40); w += P(`M0 -10 L${x} ${y}`) + `<rect x="${x - 5}" y="${y}" width="10" height="9" rx="2" fill="#f2811d" stroke="none"/>` }
     return `<g class="spin" style="animation-duration:18s">${w}</g>` + P('M-30 52 L0 -10 L30 52') + P('M-42 52 L42 52') + `<path d="M0 -60 l0 -12 l14 5 l-14 5" fill="#c0392b" stroke="none"/>` + P('M0 -50 L0 -60');
   },
-  dhol: () => `<g class="swing" style="transform-origin:50% 50%">` + P('M-34 -26 L34 -26 M-34 26 L34 26') + `<ellipse pathLength="1" cx="-34" cy="0" rx="10" ry="26"/><ellipse pathLength="1" cx="34" cy="0" rx="10" ry="26"/>` + P('M-30 -24 L-18 24 L-6 -24 L6 24 L18 -24 L30 24', 'stroke-width="1.6"') + `</g>` + P('M-52 -44 L-30 -20') + P('M52 -44 L30 -20') + [[-48, -50, 0], [44, -40, 1.2]].map(([x, y, o]) => `<g class="note" style="--o:${o}s" transform="translate(${x} ${y})"><ellipse rx="5" ry="3.6" fill="#f3dc9a" stroke="none" transform="rotate(-20)"/><path d="M4 -1 L4 -20 q8 3 7 12" stroke-width="2"/></g>`).join(''),
+  dhol: () => `<g class="swing" style="transform-origin:50% 50%">` + P('M-34 -26 L34 -26 M-34 26 L34 26') + `<ellipse pathLength="1" cx="-34" cy="0" rx="10" ry="26"/><ellipse pathLength="1" cx="34" cy="0" rx="10" ry="26"/>` + P('M-30 -24 L-18 24 L-6 -24 L6 24 L18 -24 L30 24', 'stroke-width="1.6"') + `</g>` + P('M-52 -44 L-30 -20') + P('M52 -44 L30 -20') + [[-48, -50, 0], [44, -40, 1.2]].map(([x, y, o]) => `<g class="note" style="--o:${o}s" transform="translate(${x} ${y})"><ellipse rx="5" ry="3.6" fill="#7a1f3d" stroke="none" transform="rotate(-20)"/><path d="M4 -1 L4 -20 q8 3 7 12" stroke-width="2"/></g>`).join(''),
   thali: () => `<ellipse pathLength="1" cx="0" cy="40" rx="52" ry="12"/>` + P('M-52 40 Q0 64 52 40') + P('M-18 30 Q-30 6 -14 -10 L14 -10 Q30 6 18 30Z') + P('M-12 -10 Q-16 -18 -10 -22 L10 -22 Q16 -18 12 -10') + C(0, -34, 12) + P('M-10 -26 Q-30 -40 -38 -28 M10 -26 Q30 -40 38 -28 M0 -46 Q-4 -60 6 -66', 'stroke="#7fb36a"') + C(0, 10, 6) + [-36, 36].map((x, k) => `<path pathLength="1" d="M${x - 8} 34 Q${x} 42 ${x + 8} 34Z"/><g transform="translate(${x} 32) scale(.32)"><g class="flick" style="--o:${k * .3}s"><path d="M0 -46 C15 -24 13 -7 0 0 C-13 -7 -15 -24 0 -46Z" fill="url(#fireG)" stroke="none"/></g></g>`).join(''),
   havan: () => P('M-44 50 L-44 -8 M44 50 L44 -8') + P('M-54 -8 Q-50 -40 -20 -44 Q-4 -50 0 -66 Q4 -50 20 -44 Q50 -40 54 -8Z') + P('M-56 50 L56 50') + P('M-20 50 L-16 34 L16 34 L20 50') + `<g transform="translate(0 34) scale(.62)"><g class="flick"><path d="M0 -60 C18 -36 22 -16 0 0 C-22 -16 -18 -36 0 -60Z" fill="url(#fireG)" stroke="none"/></g></g>` + P('M-44 -8 Q-22 8 0 -8 Q22 8 44 -8', 'stroke="#f2811d" stroke-dasharray="0.02 0.03"'),
   lantern: () => `<g class="swing">` + P('M0 -70 L0 -44') + P('M-14 -44 L14 -44 L8 -34 L-8 -34Z') + P('M-48 -16 Q0 10 48 -16') + P('M-34 10 Q0 30 34 10') + P('M-8 -34 L-48 -16 M8 -34 L48 -16 M-6 -30 L-34 10 M6 -30 L34 10 M0 -34 L0 34') + [[-48, -16], [48, -16], [-34, 10], [34, 10], [0, 34], [-16, 0], [16, 0]].map(([x, y], k) => `<path d="M${x} ${y} l0 6" /><circle cx="${x}" cy="${y + 10}" r="2.5" fill="#fff0c2" stroke="none"/><g transform="translate(${x} ${y - 2}) scale(.22)"><g class="flick" style="--o:${f1(k * .17)}s"><path d="M0 -46 C15 -24 13 -7 0 0 C-13 -7 -15 -24 0 -46Z" fill="url(#fireG)" stroke="none"/></g></g>`).join('') + `</g>`
 };
 function iconSvg(e) {
-  return `<svg class="ico draw" viewBox="-70 -80 140 150" fill="none" stroke="url(#G)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="0" cy="-5" r="68" fill="url(#halo)" stroke="none" opacity=".6"/>${(ICON[e.icon] || ICON.havan)()}</svg>`;
+  return `<svg class="ico draw" viewBox="-70 -80 140 150" fill="none" stroke="#7a1f3d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="0" cy="-5" r="68" fill="url(#halo)" stroke="none" opacity=".6"/>${(ICON[e.icon] || ICON.havan)()}</svg>`;
 }
 function ornament() {
   return `<svg viewBox="0 0 300 30" aria-hidden="true"><line x1="0" y1="15" x2="118" y2="15" stroke="url(#GH)" stroke-width="1.5"/><line x1="182" y1="15" x2="300" y2="15" stroke="url(#GH)" stroke-width="1.5"/>
   <g fill="url(#G)" transform="translate(150 15)"><path d="M0 -13 C6 -6 6 0 0 6 C-6 0 -6 -6 0 -13Z"/><path d="M-4 4 C-16 4 -24 -2 -28 -8 C-18 -8 -9 -4 -4 4Z"/><path d="M4 4 C16 4 24 -2 28 -8 C18 -8 9 -4 4 4Z"/><circle cx="-22" cy="5" r="2.2"/><circle cx="22" cy="5" r="2.2"/><circle cx="-112" cy="0" r="2.5"/><circle cx="112" cy="0" r="2.5"/></g></svg>`;
 }
 
-function cornerSvg() {
-  return `<svg viewBox="0 0 170 170" aria-hidden="true"><g fill="none" stroke="url(#G)" stroke-linecap="round">
-  <path d="M8 162 L8 8 L162 8" stroke-width="2"/><path d="M18 128 L18 18 L128 18" stroke-width="1"/>
-  <path d="M18 18 C52 18 64 40 54 56 C46 68 30 60 34 48 C37 40 47 42 46 50" stroke-width="1.6"/>
-  <path d="M18 18 C18 52 40 64 56 54 C68 46 60 30 48 34 C40 37 42 47 50 46" stroke-width="1.6"/>
-  <path d="M70 18 C84 30 98 30 112 18 M18 70 C30 84 30 98 18 112" stroke-width="1.2"/>
-  <path d="M120 8 C130 18 142 18 152 8 M8 120 C18 130 18 142 8 152" stroke-width="1"/></g>
-  <g fill="url(#G)"><path d="M30 30 C54 36 72 54 80 80 C62 68 44 58 30 30Z"/><circle cx="86" cy="86" r="4"/><circle cx="162" cy="8" r="3"/><circle cx="8" cy="162" r="3"/><circle cx="91" cy="24" r="2.5"/><circle cx="24" cy="91" r="2.5"/></g></svg>`;
+
+/* ---------- florals for corners + the curtain seal ---------- */
+function cornerSvg(seed) {
+  const R = rng(seed); let s = `<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M10 190 L10 10 L190 10" fill="none" stroke="url(#G)" stroke-width="1.6"/><path d="M20 150 L20 20 L150 20" fill="none" stroke="url(#G)" stroke-width=".8"/>`;
+  s += `<path d="M6 120 C30 80 60 50 120 6" fill="none" stroke="#8aa070" stroke-width="1.5"/>`;
+  for (let i = 0; i < 16; i++) { const u = i / 16, x = 6 + 114 * u + (R() - .5) * 16, y = 120 - 114 * u - Math.sin(u * 3.14) * 22 + (R() - .5) * 16; s += leaf(x, y, R() * 360, .7 + R() * .5, LEAF[i % 4]) }
+  s += rose(44, 40, 20, 'url(#roseG)') + rose(78, 24, 13, 'url(#roseP)') + rose(24, 76, 12, 'url(#roseP)') + rose(110, 12, 9, 'url(#roseG)') + rose(12, 110, 8, 'url(#roseG)');
+  for (let i = 0; i < 7; i++) s += `<circle cx="${f1(30 + R() * 90)}" cy="${f1(30 + R() * 60)}" r="${f1(1.5 + R() * 1.6)}" fill="${R() < .5 ? '#c9b2dd' : '#fff'}"/>`;
+  return s + `<circle cx="190" cy="10" r="3" fill="url(#G)"/><circle cx="10" cy="190" r="3" fill="url(#G)"/></svg>`;
 }
 function sealSvg() {
-  let s = `<circle r="86" fill="url(#halo)"/><circle r="70" fill="#5a1324" stroke="url(#G)" stroke-width="5"/><circle r="62" fill="none" stroke="#d9b25c" stroke-width="1" stroke-dasharray="2 4"/>`;
-  for (let i = 0; i < 24; i++) s += `<circle cx="0" cy="-76" r="3.2" transform="rotate(${i * 15})" fill="url(#G)"/>`;
-  return s + `<g transform="scale(.36) translate(-246 -152)">${NK('url(#G)')}</g>`;
+  let s = `<circle r="92" fill="url(#halo)"/><circle r="76" fill="#fff8f3" stroke="url(#G)" stroke-width="4"/><circle r="68" fill="none" stroke="#d9b25c" stroke-width="1" stroke-dasharray="2 4"/>`;
+  const R = rng(77);
+  for (let i = 0; i < 26; i++) { const a = i / 26 * Math.PI * 2; s += leaf(Math.cos(a) * 80, Math.sin(a) * 80, a * 180 / Math.PI + 90 + (R() - .5) * 40, .6, LEAF[i % 4]) }
+  for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2 + .2; s += rose(Math.cos(a) * 80, Math.sin(a) * 80, 9 + (i % 2) * 3, i % 2 ? 'url(#roseP)' : 'url(#roseG)') }
+  return s + `<g transform="scale(.34) translate(-246 -152)">${NK('url(#MR)')}</g>`;
 }
 
-/* ---------- build the website ---------- */
-function fitScene(svg, H, minW = 700, maxW = 2280, y0 = 0) {
-  const r = svg.getBoundingClientRect(); if (!r.width || !r.height) return;
-  const w = clamp(r.width / r.height * (H - y0), minW, maxW);
-  svg.setAttribute('viewBox', `${f1(540 - w / 2)} ${y0} ${f1(w)} ${H - y0}`);
-}
-function closingScene() {
-  let s = nightScene(1400, 1180, { fs: .55, fseed: 8, seed: 21, mx: 240, my: 170 });
-  s += `<path d="M-600 1262 L1680 1262 L1680 1400 L-600 1400Z" fill="#22080f"/><rect x="-600" y="1250" width="2280" height="14" fill="url(#GH)"/>`;
-  for (let x = -580; x < 1680; x += 36) s += `<path d="M${x} 1264 l8 0 q-6 20 0 40 l-8 0 q6 -20 0 -40Z" fill="#3a1224"/>`;
-  s += `<rect x="-600" y="1304" width="2280" height="8" fill="#d9b25c" opacity=".55"/>`;
-  s += `<g transform="translate(540 1352) scale(1 .3)" opacity=".9">${rosette(0, 0, 120, 16, '#e2a53a')}</g>`;
-  s += `<circle cx="540" cy="1110" r="300" fill="url(#halo)"/>`;
-  s += `<g transform="translate(330 1386) scale(.8)">${elephant()}</g><g transform="translate(750 1386) scale(-.8 .8)">${elephant()}</g>`;
-  // marigold garland between the raised trunks
-  let g = ''; for (let k = 0; k <= 14; k++) { const u = k / 14, x = 492 + 96 * u, y = 1062 + 70 * 4 * u * (1 - u); g += `<circle cx="${f1(x)}" cy="${f1(y)}" r="6" fill="${k % 2 ? '#ffc23a' : '#f2811d'}"/>` }
-  s += `<g class="swing">${g}</g>`;
-  s += deepstambh(40, 1300).replace('<g>', '<g transform="translate(40 1300) scale(.7) translate(-40 -1300)">') + deepstambh(1040, 1300).replace('<g>', '<g transform="translate(1040 1300) scale(.7) translate(-1040 -1300)">');
-  return s;
-}
+/* ---------- build ---------- */
 function gcal(e) {
   const [y, m, d] = e.iso.split('-').map(Number), [hh, mm] = e.start.split(':').map(Number);
   const s = new Date(Date.UTC(y, m - 1, d, hh, mm) - 330 * 60000), en = new Date(s.getTime() + e.hours * 3600000);
@@ -370,15 +323,25 @@ function gcal(e) {
   const q = new URLSearchParams({ action: 'TEMPLATE', text: `${e.title} · ${D.bride} & ${D.groom}`, dates: `${f(s)}/${f(en)}`, location: `${D.venue}, ${D.city}`, details: `${e.sub} — ${D.bride} & ${D.groom}'s wedding celebrations` });
   return 'https://calendar.google.com/calendar/render?' + q.toString();
 }
+const sceneW = {};
+function drawScene(id, seed) {
+  const svg = $(id), r = svg.getBoundingClientRect(); if (!r.width || !r.height) return;
+  const W = Math.round(clamp(r.width / r.height * 1600, 620, 3200) / 20) * 20;
+  if (sceneW[id] === W) return; sceneW[id] = W;
+  svg.setAttribute('viewBox', `0 0 ${W} 1600`);
+  svg.innerHTML = balconyScene(W, { seed, seed2: seed + 9 });
+}
 function buildSite() {
-  $('heroArt').innerHTML = nightScene(1500, 1390);
   $('hB').textContent = D.bride; $('hG').textContent = D.groom;
   $('hDate').textContent = D.dates.toUpperCase(); $('hPlace').textContent = `${D.venue} · ${D.city.split(',')[0]}`;
-  $('ganeshArt').innerHTML = ganesha();
+  $('heroGanesh').innerHTML = $('ganeshArt').innerHTML = ganesha();
+  $('cnames').innerHTML = `${esc(D.bride)} <span style="color:var(--gold)">&amp;</span> ${esc(D.groom)}`;
+  $('cdate').textContent = D.dates.toUpperCase();
+  $('seal').firstElementChild.innerHTML = sealSvg();
   $('shlok').innerHTML = D.shlok.map(esc).join('<br>');
   $('bB').textContent = D.bride; $('bG').textContent = D.groom;
   $('bGrand').innerHTML = D.brideGrand.map(esc).join('<br>');
-  $('monoArt').innerHTML = NK('url(#G)');
+  $('monoArt').innerHTML = NK('url(#MR)');
   document.querySelectorAll('.orn').forEach(o => o.innerHTML = ornament());
   $('unionArt').innerHTML = unionArt();
   $('cdDate').textContent = `${D.days} · ${D.dates}`;
@@ -386,9 +349,9 @@ function buildSite() {
   $('timeline').innerHTML = days.map((g, di) => {
     const [y, m, d] = g.iso.split('-').map(Number), month = new Date(y, m - 1, d).toLocaleString('en-GB', { month: 'long' });
     return `<div class="day rv"><h3>Day ${['One', 'Two', 'Three'][di] || di + 1}</h3><p>${esc(g.day)}, ${d} ${month} ${y}</p></div><div class="evs">` +
-      g.list.map(e => `<article class="ev rv" style="--c:${esc(e.color)}">${iconSvg(e)}<h4 class="foil">${esc(e.title)}</h4><p class="sub">${esc(e.sub)}</p><p class="when">${esc(e.day)} · <b>${esc(e.time)}</b></p><p class="where">${esc(D.venue)}</p><a class="cal" href="${esc(gcal(e))}" target="_blank" rel="noopener">＋ Add to calendar</a></article>`).join('') + '</div>';
+      g.list.map(e => `<article class="ev rv" style="--c:${esc(e.color)};--bg:${esc(e.bg)}">${iconSvg(e)}<h4>${esc(e.title)}</h4><p class="sub">${esc(e.sub)}</p><p class="when">${esc(e.day)} · <b>${esc(e.time)}</b></p><p class="where">${esc(D.venue)}</p><a class="cal" href="${esc(gcal(e))}" target="_blank" rel="noopener">＋ Add to calendar</a></article>`).join('') + '</div>';
   }).join('');
-  $('venueArt').innerHTML = nightScene(1500, 1390, { seed: 31, fseed: 12, mx: 760, my: 940 });
+  $('venueArt').setAttribute('viewBox', '0 760 1200 800'); $('venueArt').innerHTML = balconyScene(1200, { seed: 17, seed2: 29, archY: 420 });
   $('vName').textContent = D.venue; $('vCity').textContent = D.city;
   $('vMap').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(D.mapsQuery || `${D.venue} ${D.city}`);
   if (D.rsvpPhone) {
@@ -401,82 +364,34 @@ function buildSite() {
     };
     $('rsvpForm').addEventListener('input', upd); $('rsvpForm').addEventListener('submit', e => e.preventDefault()); upd();
   } else $('navRsvp').remove();
-  $('closeArt').innerHTML = closingScene();
-  $('cNames').innerHTML = `<span class="foil">${esc(D.bride)} &amp; ${esc(D.groom)}</span>`;
+  $('cNames').textContent = `${D.bride} & ${D.groom}`;
   $('cTag').textContent = D.hashtag.toUpperCase();
+  document.querySelectorAll('.sec').forEach((sec, k) => { if (sec.id === 'rsvp') return; ['tl', 'tr', 'bl', 'br'].forEach((c, j) => sec.insertAdjacentHTML('beforeend', `<i class="corner ${c}" aria-hidden="true">${cornerSvg(k * 4 + j + 1)}</i>`)) });
 }
 buildSite();
-document.querySelectorAll('.sec,.hero').forEach(sec => { if (sec.id === 'rsvp') return; ['tl', 'tr', 'bl', 'br'].forEach(k => sec.insertAdjacentHTML('beforeend', `<i class="corner ${k}" aria-hidden="true">${cornerSvg()}</i>`)) });
-function fitAll() {
-  fitScene($('heroArt'), 1500); fitScene($('closeArt'), 1400);
-  fitScene($('venueArt'), 1500, 700, 1300, 830);
-}
+function fitAll() { drawScene('heroArt', 3); drawScene('closeArt', 13) }
+fitAll();
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(fitAll, 200) });
 
-/* ---------- canvases: fireworks + sky lanterns, gold dust ---------- */
-const DPR = Math.min(2, devicePixelRatio || 1);
-function sizeCanvas(c) { const r = c.getBoundingClientRect(); c.width = Math.max(1, r.width * DPR); c.height = Math.max(1, r.height * DPR); return r }
-const PAL = [['#fff3c8', '#f3c85a'], ['#ffd1dc', '#f06292'], ['#fff', '#ffcf7a'], ['#d8f0ff', '#8ad0ff'], ['#fff3c8', '#ff8a3a']];
-function Sky(c, lanterns) {
-  const x = c.getContext('2d'), rk = [], pt = [], ln = []; let W = 0, H = 0, on = false, next = 0;
-  const resize = () => { const r = sizeCanvas(c); W = r.width; H = r.height };
-  if (lanterns) for (let i = 0; i < 9; i++) ln.push({ x: Math.random(), y: .5 + Math.random() * .6, s: .6 + Math.random() * .7, v: .00018 + Math.random() * .00018, ph: Math.random() * 6 });
-  function launch() { rk.push({ x: W * (.15 + Math.random() * .7), y: H, ty: H * (.08 + Math.random() * .3), p: PAL[Math.floor(Math.random() * PAL.length)], v: H * .012 }) }
-  function burst(r) {
-    const n = 70, big = .9 + Math.random() * .6;
-    for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, sp = (1.6 + Math.random() * 1.6) * big; pt.push({ x: r.x, y: r.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, l: 1, c: Math.random() < .5 ? r.p[0] : r.p[1], h: [] }) }
-  }
-  let last = 0;
-  function frame(t) {
-    if (!on) return; requestAnimationFrame(frame);
-    const dt = Math.min(50, t - (last || t)); last = t;
-    x.setTransform(DPR, 0, 0, DPR, 0, 0); x.clearRect(0, 0, W, H); x.globalCompositeOperation = 'lighter';
-    if (t > next) { launch(); next = t + 900 + Math.random() * 1600 }
-    for (let i = rk.length - 1; i >= 0; i--) { const r = rk[i]; r.y -= r.v * dt / 16; x.fillStyle = 'rgba(255,220,150,.9)'; x.beginPath(); x.arc(r.x, r.y, 1.8, 0, 7); x.fill(); x.fillStyle = 'rgba(255,200,120,.25)'; x.fillRect(r.x - .6, r.y, 1.2, 26); if (r.y <= r.ty) { burst(r); rk.splice(i, 1) } }
-    for (let i = pt.length - 1; i >= 0; i--) {
-      const p = pt[i]; p.h.push(p.x, p.y); if (p.h.length > 10) p.h.splice(0, 2);
-      p.vx *= .985; p.vy = p.vy * .985 + .035; p.x += p.vx * dt / 16; p.y += p.vy * dt / 16; p.l -= .0085 * dt / 16;
-      if (p.l <= 0) { pt.splice(i, 1); continue }
-      x.strokeStyle = p.c; x.globalAlpha = Math.max(0, p.l) * .9; x.lineWidth = 1.6; x.beginPath(); x.moveTo(p.h[0], p.h[1]); for (let k = 2; k < p.h.length; k += 2) x.lineTo(p.h[k], p.h[k + 1]); x.lineTo(p.x, p.y); x.stroke();
-    }
-    x.globalAlpha = 1;
-    for (const l of ln) {
-      l.y -= l.v * dt; if (l.y < -.1) { l.y = 1.1; l.x = Math.random() }
-      const px = l.x * W + Math.sin(t / 2200 + l.ph) * 14, py = l.y * H, s = l.s * (W < 600 ? 8 : 11), fl = .85 + Math.sin(t / 140 + l.ph) * .15;
-      const g = x.createRadialGradient(px, py, 0, px, py, s * 3.2); g.addColorStop(0, `rgba(255,190,90,${.55 * fl})`); g.addColorStop(1, 'rgba(255,150,60,0)');
-      x.fillStyle = g; x.beginPath(); x.arc(px, py, s * 3.2, 0, 7); x.fill();
-      x.fillStyle = `rgba(255,${200 + 40 * fl | 0},140,.95)`; x.beginPath(); x.moveTo(px - s * .55, py - s * .7); x.lineTo(px + s * .55, py - s * .7); x.lineTo(px + s * .4, py + s * .7); x.lineTo(px - s * .4, py + s * .7); x.closePath(); x.fill();
-    }
-    x.globalCompositeOperation = 'source-over';
-  }
+/* ---------- falling petals ---------- */
+(() => {
+  const c = $('petals'), x = c.getContext('2d'), DPR = Math.min(2, devicePixelRatio || 1); let W, H;
+  const resize = () => { const r = c.getBoundingClientRect(); W = r.width; H = r.height; c.width = W * DPR; c.height = H * DPR };
   resize(); addEventListener('resize', resize);
-  return { start() { if (!on && !reduce) { on = true; last = 0; requestAnimationFrame(frame) } }, stop() { on = false } };
-}
-const sky1 = Sky($('fw'), true), sky2 = Sky($('fw2'), false);
-const visIO = new IntersectionObserver(es => es.forEach(e => { const s = e.target.id === 'home' ? sky1 : sky2; if (e.isIntersecting && document.body.classList.contains('opened')) s.start(); else s.stop() }), { threshold: .05 });
-
-const dust = (() => {
-  const c = $('dust'), x = c.getContext('2d'); let W, H; const ps = [], bs = [];
-  const resize = () => { const r = sizeCanvas(c); W = r.width; H = r.height };
-  resize(); addEventListener('resize', resize);
-  const pet = [], PC = ['#e8738c', '#f29bb0', '#f2811d', '#ffc23a', '#c0392b'];
-  for (let i = 0; i < 16; i++) pet.push({ x: Math.random(), y: Math.random() - 1, s: 5 + Math.random() * 5, v: .00005 + Math.random() * .00006, r: Math.random() * 6, vr: (Math.random() - .5) * .004, ph: Math.random() * 6, c: PC[i % 5] });
-  for (let i = 0; i < 18; i++) ps.push({ x: Math.random(), y: Math.random(), r: .8 + Math.random() * 1.8, v: .00004 + Math.random() * .00008, ph: Math.random() * 6 });
+  const PC = ['#f2a9bb', '#f6c3cf', '#e88aa3', '#fbd9cf', '#f7b98f', '#d7c2e6'], ps = [];
+  for (let i = 0; i < 22; i++) ps.push({ x: Math.random(), y: Math.random() * 1.2 - .2, s: 5 + Math.random() * 6, v: .000045 + Math.random() * .00006, r: Math.random() * 6, vr: (Math.random() - .5) * .003, ph: Math.random() * 6, c: PC[i % PC.length] });
   let last = 0;
   function frame(t) {
     requestAnimationFrame(frame); const dt = Math.min(50, t - (last || t)); last = t;
     x.setTransform(DPR, 0, 0, DPR, 0, 0); x.clearRect(0, 0, W, H);
-    for (const p of ps) { p.y -= p.v * dt; if (p.y < -.02) { p.y = 1.02; p.x = Math.random() } const a = .35 + Math.sin(t / 700 + p.ph) * .3; x.fillStyle = `rgba(243,210,140,${a})`; x.beginPath(); x.arc(p.x * W + Math.sin(t / 3000 + p.ph) * 10, p.y * H, p.r, 0, 7); x.fill() }
-    if (document.body.classList.contains('opened')) for (const p of pet) {
+    for (const p of ps) {
       p.y += p.v * dt; p.r += p.vr * dt; if (p.y > 1.05) { p.y = -.05; p.x = Math.random() }
-      const px = p.x * W + Math.sin(t / 1800 + p.ph) * 30, py = p.y * H, sq = Math.cos(t / 600 + p.ph);
-      x.save(); x.translate(px, py); x.rotate(p.r); x.scale(1, .35 + .65 * Math.abs(sq)); x.globalAlpha = .78; x.fillStyle = p.c;
+      const px = p.x * W + Math.sin(t / 1900 + p.ph) * 34, py = p.y * H, sq = Math.cos(t / 650 + p.ph);
+      x.save(); x.translate(px, py); x.rotate(p.r); x.scale(1, .35 + .65 * Math.abs(sq)); x.globalAlpha = .85; x.fillStyle = p.c;
       x.beginPath(); x.moveTo(0, -p.s); x.bezierCurveTo(p.s * .9, -p.s * .5, p.s * .7, p.s * .7, 0, p.s); x.bezierCurveTo(-p.s * .7, p.s * .7, -p.s * .9, -p.s * .5, 0, -p.s); x.fill(); x.restore();
     }
-    x.globalAlpha = 1;
-    for (let i = bs.length - 1; i >= 0; i--) { const b = bs[i]; b.vy += .06; b.x += b.vx; b.y += b.vy; b.l -= .012; if (b.l <= 0) { bs.splice(i, 1); continue } x.globalAlpha = b.l; x.fillStyle = b.c; x.beginPath(); x.arc(b.x, b.y, b.r, 0, 7); x.fill(); x.globalAlpha = 1 }
   }
   if (!reduce) requestAnimationFrame(frame);
-  return { burst(cx, cy, n = 90) { for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, s = 2 + Math.random() * 7; bs.push({ x: cx, y: cy, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 3, r: 1.2 + Math.random() * 2.4, l: 1, c: ['#fff0c2', '#e2bd6a', '#f3dc9a', '#ffcf7a', '#f06292'][i % 5] }) } } };
 })();
 
 /* ---------- countdown ---------- */
@@ -489,70 +404,34 @@ function tick() {
 }
 tick(); setInterval(tick, 1000);
 
-/* ---------- reveal + header ---------- */
+/* ---------- reveal, header, parallax ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
-const hArt = $('heroArt'), hTxt = document.querySelector('.heroTxt');
-let pTick = false;
+const hArt = $('heroArt'), hTxt = document.querySelector('.heroTxt'); let pT = false;
 addEventListener('scroll', () => {
   document.body.classList.toggle('scrolled', scrollY > innerHeight * .6);
-  if (pTick || reduce) return; pTick = true;
-  requestAnimationFrame(() => { pTick = false; const y = Math.min(scrollY, innerHeight * 1.2); hArt.style.transform = `translateY(${y * .32}px) scale(${1 + y / innerHeight * .06})`; hTxt.style.translate = `0 ${y * .5}px`; hTxt.style.opacity = 1 - y / (innerHeight * .75) });
+  if (pT || reduce) return; pT = true;
+  requestAnimationFrame(() => { pT = false; const y = Math.min(scrollY, innerHeight * 1.2); hArt.style.transform = `translateY(${y * .3}px) scale(${1 + y / innerHeight * .05})`; hTxt.style.translate = `0 ${y * .45}px`; hTxt.style.opacity = 1 - y / (innerHeight * .8) });
 }, { passive: true });
 
-/* ---------- the palace-door intro ---------- */
-const gate = $('gate'), stage = $('stage'), leaves = document.querySelectorAll('.leaf');
-$('seal').firstElementChild.innerHTML = sealSvg();
-$('gateBack').innerHTML = gateBack(); $('gateFront').innerHTML = gateFront();
-leaves[0].firstElementChild.innerHTML = doorLeaf();
-leaves[1].firstElementChild.innerHTML = `<g transform="translate(300 0) scale(-1 1)">${doorLeaf()}</g>`;
-let base = { s: 1, dy: 0 }, opening = false, doorP = 0;
-function setStage(z) { stage.style.transform = `translate(-50%,-50%) translate(0,${base.dy}px) scale(${base.s}) translate(0,${250 * (1 - z)}px) scale(${z})` }
-function setDoors(p) {
-  doorP = p;
-  leaves[0].style.transform = `rotateY(${-p * 108}deg)`; leaves[1].style.transform = `rotateY(${p * 108}deg)`;
-  leaves.forEach(l => l.style.setProperty('--sh', Math.min(1, p * 2.5)));
-  $('inside').style.opacity = Math.min(1, p * 2.4);
-  const tg = document.getElementById('tymGlow'); if (tg) tg.setAttribute('opacity', (p * .55).toFixed(3));
+/* ---------- curtains ---------- */
+const curt = $('curtains'), panes = document.querySelectorAll('.cur');
+let opened = false, drag = null;
+function openCurtains() {
+  if (opened) return; opened = true;
+  panes.forEach(p => { p.style.transition = ''; p.style.transform = '' });
+  try { navigator.vibrate && navigator.vibrate(20) } catch (e) { }
+  document.body.classList.add('opened'); scrollTo(0, 0);
+  curt.setAttribute('aria-hidden', 'true');
 }
-function fitGate() {
-  const vw = innerWidth, vh = innerHeight; let s, dy = 0;
-  if (vw / vh > .75) { s = vh / 1650; dy = 45 * s } else s = Math.max(vw / 1080, vh / 1920);
-  base = { s, dy }; if (!opening) setStage(1);
-}
-const eio = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2, eo = u => 1 - Math.pow(1 - u, 3);
-function openSite() {
-  document.body.classList.add('opened');
-  scrollTo(0, 0); fitAll(); visIO.observe($('home')); visIO.observe($('closing'));
-}
-function openDoors() {
-  if (opening) return; opening = true; gate.classList.add('go');
-  try { navigator.vibrate && navigator.vibrate([18, 40, 26]) } catch (e) { }
-  const p0 = doorP, T0 = performance.now(); let opened = false, burst = false;
-  if (reduce) { gate.style.display = 'none'; openSite(); return }
-  (function step(now) {
-    const t = (now - T0) / 1000;
-    setDoors(p0 + (1 - p0) * eio(clamp(t / 1.6)));
-    const su = clamp(t / .55); $('seal').style.transform = `translate(-50%,-50%) scale(${1 + .35 * eo(su)}) rotate(${-25 * su}deg)`; $('seal').style.opacity = 1 - su;
-    setStage(1 + 2.3 * eio(clamp((t - .85) / 2.1)));
-    gate.style.opacity = 1 - clamp((t - 2.15) / 1.0);
-    if (!burst && t > .55) { burst = true; dust.burst(innerWidth / 2, innerHeight * .55, 120) }
-    if (!opened && t > 1.9) { opened = true; openSite() }
-    if (t < 3.2) requestAnimationFrame(step);
-    else { gate.style.display = 'none'; gate.setAttribute('aria-hidden', 'true') }
-  })(T0);
-}
-let drag = null;
-gate.addEventListener('pointerdown', e => { if (opening) return; drag = { x: e.clientX, t: performance.now(), p: doorP }; gate.setPointerCapture?.(e.pointerId) });
-gate.addEventListener('pointermove', e => { if (!drag || opening) return; const dx = Math.abs(e.clientX - drag.x); setDoors(Math.min(.5, dx / (innerWidth * .9))) });
-gate.addEventListener('pointerup', e => {
-  if (!drag || opening) return; const moved = Math.abs(e.clientX - drag.x), quick = performance.now() - drag.t < 450; drag = null;
-  if (moved < 10 || doorP > .14 || quick) openDoors();
-  else { const p0 = doorP, T0 = performance.now(); (function back(n) { const u = clamp((n - T0) / 400); setDoors(p0 * (1 - eo(u))); if (u < 1 && !opening) requestAnimationFrame(back) })(T0) }
+curt.addEventListener('pointerdown', e => { if (opened) return; drag = { x: e.clientX, t: performance.now() }; panes.forEach(p => p.style.transition = 'none'); curt.setPointerCapture?.(e.pointerId) });
+curt.addEventListener('pointermove', e => { if (!drag) return; const p = Math.min(.5, Math.abs(e.clientX - drag.x) / (innerWidth * .8)); panes.forEach(el => el.style.transform = `scaleX(${1 - p * .55})`) });
+curt.addEventListener('pointerup', e => {
+  if (!drag) return; const moved = Math.abs(e.clientX - drag.x), quick = performance.now() - drag.t < 450; drag = null;
+  if (moved < 10 || quick || moved > innerWidth * .08) openCurtains();
+  else panes.forEach(p => { p.style.transition = 'transform .5s ease'; p.style.transform = '' });
 });
-$('openBtn').addEventListener('click', e => { e.stopPropagation(); openDoors() });
-addEventListener('keydown', e => { if (!opening && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openDoors() } });
-addEventListener('resize', () => { fitGate(); if (document.body.classList.contains('opened')) fitAll() });
-fitGate(); setDoors(0); fitAll();
-window.__open = openDoors;
+$('openBtn').addEventListener('click', e => { e.stopPropagation(); openCurtains() });
+addEventListener('keydown', e => { if (!opened && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openCurtains() } });
+window.__open = openCurtains;
 })();
