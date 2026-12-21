@@ -221,7 +221,7 @@ function groom() {
   return `<g fill="url(#G)">
   <path d="M-16 -150 L0 -150 L-18 -8 L-32 -8Z"/><path d="M4 -150 L20 -150 L28 -8 L14 -8Z"/>
   <path d="M-34 -10 L-14 -10 L-12 0 L-40 0 Q-52 -3 -46 -12 Q-42 -8 -34 -10Z"/><path d="M12 -10 L32 -10 L34 0 L8 0Z"/>
-  <path d="M-22 -338 Q0 -346 24 -334 C34 -290 38 -220 42 -150 L50 -116 L-50 -116 L-42 -150 C-40 -220 -40 -290 -22 -338Z"/>
+  <path d="M-22 -338 Q0 -346 24 -334 C34 -296 36 -246 38 -210 C46 -170 58 -138 64 -112 Q0 -100 -62 -112 C-54 -140 -44 -172 -38 -210 C-38 -250 -38 -296 -22 -338Z"/>
   <rect x="-8" y="-358" width="15" height="24"/>
   <path d="M10 -398 C26 -394 30 -372 22 -358 L6 -351 C-6 -349 -14 -351 -18 -356 L-20 -362 L-23 -365 L-21 -369 L-27 -376 L-20 -384 L-21 -392 C-16 -400 0 -404 10 -398Z"/>
   <path d="M-24 -389 C-27 -410 -10 -421 8 -419 C29 -417 35 -400 29 -384 L24 -382 C20 -393 0 -397 -22 -385Z"/>
@@ -231,7 +231,7 @@ function groom() {
   <path d="M14 -332 C40 -300 47 -250 45 -198 L36 -196 C36 -250 30 -296 8 -326Z"/></g>
   <circle cx="-4" cy="-413" r="4" fill="#b3203a"/>
   <path d="M-19 -334 C-30 -298 -20 -268 -2 -268 C11 -273 15 -300 15 -330" fill="none" stroke="#f2811d" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 6"/>
-  <path d="M-38 -312 L-44 -150" fill="none" stroke="#5a1424" stroke-width="2" stroke-dasharray="2 10"/><path d="M-48 -128 L48 -128" stroke="#5a1424" stroke-width="2"/>`;
+  <path d="M-38 -312 L-44 -150" fill="none" stroke="#5a1424" stroke-width="2" stroke-dasharray="2 10"/><path d="M-60 -122 Q0 -110 62 -122" fill="none" stroke="#5a1424" stroke-width="2.5"/><path d="M-56 -134 Q0 -122 58 -134" fill="none" stroke="#5a1424" stroke-width="1.2" stroke-dasharray="2 5"/><path d="M-38 -212 Q0 -204 38 -212" fill="none" stroke="#5a1424" stroke-width="2"/>`;
 }
 function bride() {
   return `<g fill="url(#G)">
@@ -328,6 +328,21 @@ function ornament() {
   <g fill="url(#G)" transform="translate(150 15)"><path d="M0 -13 C6 -6 6 0 0 6 C-6 0 -6 -6 0 -13Z"/><path d="M-4 4 C-16 4 -24 -2 -28 -8 C-18 -8 -9 -4 -4 4Z"/><path d="M4 4 C16 4 24 -2 28 -8 C18 -8 9 -4 4 4Z"/><circle cx="-22" cy="5" r="2.2"/><circle cx="22" cy="5" r="2.2"/><circle cx="-112" cy="0" r="2.5"/><circle cx="112" cy="0" r="2.5"/></g></svg>`;
 }
 
+function cornerSvg() {
+  return `<svg viewBox="0 0 170 170" aria-hidden="true"><g fill="none" stroke="url(#G)" stroke-linecap="round">
+  <path d="M8 162 L8 8 L162 8" stroke-width="2"/><path d="M18 128 L18 18 L128 18" stroke-width="1"/>
+  <path d="M18 18 C52 18 64 40 54 56 C46 68 30 60 34 48 C37 40 47 42 46 50" stroke-width="1.6"/>
+  <path d="M18 18 C18 52 40 64 56 54 C68 46 60 30 48 34 C40 37 42 47 50 46" stroke-width="1.6"/>
+  <path d="M70 18 C84 30 98 30 112 18 M18 70 C30 84 30 98 18 112" stroke-width="1.2"/>
+  <path d="M120 8 C130 18 142 18 152 8 M8 120 C18 130 18 142 8 152" stroke-width="1"/></g>
+  <g fill="url(#G)"><path d="M30 30 C54 36 72 54 80 80 C62 68 44 58 30 30Z"/><circle cx="86" cy="86" r="4"/><circle cx="162" cy="8" r="3"/><circle cx="8" cy="162" r="3"/><circle cx="91" cy="24" r="2.5"/><circle cx="24" cy="91" r="2.5"/></g></svg>`;
+}
+function sealSvg() {
+  let s = `<circle r="86" fill="url(#halo)"/><circle r="70" fill="#5a1324" stroke="url(#G)" stroke-width="5"/><circle r="62" fill="none" stroke="#d9b25c" stroke-width="1" stroke-dasharray="2 4"/>`;
+  for (let i = 0; i < 24; i++) s += `<circle cx="0" cy="-76" r="3.2" transform="rotate(${i * 15})" fill="url(#G)"/>`;
+  return s + `<g transform="scale(.36) translate(-246 -152)">${NK('url(#G)')}</g>`;
+}
+
 /* ---------- build the website ---------- */
 function fitScene(svg, H, minW = 700, maxW = 2280, y0 = 0) {
   const r = svg.getBoundingClientRect(); if (!r.width || !r.height) return;
@@ -391,6 +406,7 @@ function buildSite() {
   $('cTag').textContent = D.hashtag.toUpperCase();
 }
 buildSite();
+document.querySelectorAll('.sec,.hero').forEach(sec => { if (sec.id === 'rsvp') return; ['tl', 'tr', 'bl', 'br'].forEach(k => sec.insertAdjacentHTML('beforeend', `<i class="corner ${k}" aria-hidden="true">${cornerSvg()}</i>`)) });
 function fitAll() {
   fitScene($('heroArt'), 1500); fitScene($('closeArt'), 1400);
   fitScene($('venueArt'), 1500, 700, 1300, 830);
@@ -442,12 +458,21 @@ const dust = (() => {
   const c = $('dust'), x = c.getContext('2d'); let W, H; const ps = [], bs = [];
   const resize = () => { const r = sizeCanvas(c); W = r.width; H = r.height };
   resize(); addEventListener('resize', resize);
+  const pet = [], PC = ['#e8738c', '#f29bb0', '#f2811d', '#ffc23a', '#c0392b'];
+  for (let i = 0; i < 16; i++) pet.push({ x: Math.random(), y: Math.random() - 1, s: 5 + Math.random() * 5, v: .00005 + Math.random() * .00006, r: Math.random() * 6, vr: (Math.random() - .5) * .004, ph: Math.random() * 6, c: PC[i % 5] });
   for (let i = 0; i < 18; i++) ps.push({ x: Math.random(), y: Math.random(), r: .8 + Math.random() * 1.8, v: .00004 + Math.random() * .00008, ph: Math.random() * 6 });
   let last = 0;
   function frame(t) {
     requestAnimationFrame(frame); const dt = Math.min(50, t - (last || t)); last = t;
     x.setTransform(DPR, 0, 0, DPR, 0, 0); x.clearRect(0, 0, W, H);
     for (const p of ps) { p.y -= p.v * dt; if (p.y < -.02) { p.y = 1.02; p.x = Math.random() } const a = .35 + Math.sin(t / 700 + p.ph) * .3; x.fillStyle = `rgba(243,210,140,${a})`; x.beginPath(); x.arc(p.x * W + Math.sin(t / 3000 + p.ph) * 10, p.y * H, p.r, 0, 7); x.fill() }
+    if (document.body.classList.contains('opened')) for (const p of pet) {
+      p.y += p.v * dt; p.r += p.vr * dt; if (p.y > 1.05) { p.y = -.05; p.x = Math.random() }
+      const px = p.x * W + Math.sin(t / 1800 + p.ph) * 30, py = p.y * H, sq = Math.cos(t / 600 + p.ph);
+      x.save(); x.translate(px, py); x.rotate(p.r); x.scale(1, .35 + .65 * Math.abs(sq)); x.globalAlpha = .78; x.fillStyle = p.c;
+      x.beginPath(); x.moveTo(0, -p.s); x.bezierCurveTo(p.s * .9, -p.s * .5, p.s * .7, p.s * .7, 0, p.s); x.bezierCurveTo(-p.s * .7, p.s * .7, -p.s * .9, -p.s * .5, 0, -p.s); x.fill(); x.restore();
+    }
+    x.globalAlpha = 1;
     for (let i = bs.length - 1; i >= 0; i--) { const b = bs[i]; b.vy += .06; b.x += b.vx; b.y += b.vy; b.l -= .012; if (b.l <= 0) { bs.splice(i, 1); continue } x.globalAlpha = b.l; x.fillStyle = b.c; x.beginPath(); x.arc(b.x, b.y, b.r, 0, 7); x.fill(); x.globalAlpha = 1 }
   }
   if (!reduce) requestAnimationFrame(frame);
@@ -467,10 +492,17 @@ tick(); setInterval(tick, 1000);
 /* ---------- reveal + header ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
-addEventListener('scroll', () => document.body.classList.toggle('scrolled', scrollY > innerHeight * .6), { passive: true });
+const hArt = $('heroArt'), hTxt = document.querySelector('.heroTxt');
+let pTick = false;
+addEventListener('scroll', () => {
+  document.body.classList.toggle('scrolled', scrollY > innerHeight * .6);
+  if (pTick || reduce) return; pTick = true;
+  requestAnimationFrame(() => { pTick = false; const y = Math.min(scrollY, innerHeight * 1.2); hArt.style.transform = `translateY(${y * .32}px) scale(${1 + y / innerHeight * .06})`; hTxt.style.translate = `0 ${y * .5}px`; hTxt.style.opacity = 1 - y / (innerHeight * .75) });
+}, { passive: true });
 
 /* ---------- the palace-door intro ---------- */
 const gate = $('gate'), stage = $('stage'), leaves = document.querySelectorAll('.leaf');
+$('seal').firstElementChild.innerHTML = sealSvg();
 $('gateBack').innerHTML = gateBack(); $('gateFront').innerHTML = gateFront();
 leaves[0].firstElementChild.innerHTML = doorLeaf();
 leaves[1].firstElementChild.innerHTML = `<g transform="translate(300 0) scale(-1 1)">${doorLeaf()}</g>`;
@@ -501,6 +533,7 @@ function openDoors() {
   (function step(now) {
     const t = (now - T0) / 1000;
     setDoors(p0 + (1 - p0) * eio(clamp(t / 1.6)));
+    const su = clamp(t / .55); $('seal').style.transform = `translate(-50%,-50%) scale(${1 + .35 * eo(su)}) rotate(${-25 * su}deg)`; $('seal').style.opacity = 1 - su;
     setStage(1 + 2.3 * eio(clamp((t - .85) / 2.1)));
     gate.style.opacity = 1 - clamp((t - 2.15) / 1.0);
     if (!burst && t > .55) { burst = true; dust.burst(innerWidth / 2, innerHeight * .55, 120) }
