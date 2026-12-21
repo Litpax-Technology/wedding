@@ -6,8 +6,8 @@
 <title>Kunika &amp; Naman – Wedding</title>
 <meta name="description" content="Kunika & Naman · 8 & 9 February 2027 · Haut Monde by Rajputana, Neemrana">
 <meta property="og:title" content="Kunika & Naman – Wedding">
-<meta property="og:description" content="8 & 9 February 2027 · Haut Monde by Rajputana, Neemrana. Tap to open the palace doors ✨">
-<meta name="theme-color" content="#0b0716">
+<meta property="og:description" content="8 & 9 February 2027 · Haut Monde by Rajputana, Neemrana. Tap to open the curtains 🌸">
+<meta name="theme-color" content="#f6e4e2">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://USERNAME.github.io/REPO/">
 <meta property="og:image" content="https://USERNAME.github.io/REPO/preview.jpg">
@@ -22,22 +22,6 @@
 <body>
 <svg class="defs" aria-hidden="true" focusable="false"><defs id="gdefs"></defs></svg>
 
-<!-- ===== Intro: palace doors ===== -->
-<div id="gate" role="dialog" aria-label="Wedding invitation – open the palace doors">
-  <div class="gsky"></div>
-  <div id="stage">
-    <svg id="gateBack" class="layer" viewBox="0 0 1080 1920" aria-hidden="true"></svg>
-    <div id="inside"><i></i></div>
-    <div id="doors">
-      <div class="leaf l"><svg viewBox="0 0 300 800" preserveAspectRatio="none" aria-hidden="true"></svg></div>
-      <div class="leaf r"><svg viewBox="0 0 300 800" preserveAspectRatio="none" aria-hidden="true"></svg></div>
-    </div>
-    <div id="seal"><svg viewBox="-90 -90 180 180" aria-hidden="true"></svg></div>
-    <svg id="gateFront" class="layer" viewBox="0 0 1080 1920" aria-hidden="true"></svg>
-  </div>
-  <button id="openBtn" type="button"><span>Tap the doors to enter</span></button>
-</div>
-
 <header id="bar">
   <a class="mono" href="#home" aria-label="Top">K<em>&amp;</em>N</a>
   <nav><a href="#events">Celebrations</a><a href="#venue">Venue</a><a href="#rsvp" id="navRsvp">RSVP</a></nav>
@@ -45,40 +29,53 @@
 
 <main id="site">
   <section id="home" class="hero">
-    <svg id="heroArt" class="heroArt" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-    <canvas id="fw" class="fx" aria-hidden="true"></canvas>
+    <svg id="heroArt" class="heroArt" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
     <div class="heroTxt">
-      <p class="dv">॥ श्री गणेशाय नमः ॥</p>
+      <svg id="heroGanesh" class="hg" viewBox="440 150 200 200" aria-hidden="true"></svg>
       <p class="kick">Together with their families</p>
-      <h1 class="names"><span class="foil" id="hB"></span><em>&amp;</em><span class="foil" id="hG"></span></h1>
-      <p class="kick">request the pleasure of your company</p>
+      <h1 class="names"><span id="hB"></span><em>&amp;</em><span id="hG"></span></h1>
       <p class="date" id="hDate"></p>
       <p class="place" id="hPlace"></p>
     </div>
     <a class="cue" href="#blessing" aria-label="Scroll down"><span></span></a>
+
+    <!-- intro: sheer curtains the guest opens -->
+    <div id="curtains" role="dialog" aria-label="Wedding invitation – open the curtains">
+      <div class="cur l"><i class="tie"></i></div>
+      <div class="cur r"><i class="tie"></i></div>
+      <div class="rod"></div>
+      <div id="cmid">
+        <p class="cdv">॥ श्री गणेशाय नमः ॥</p>
+        <p class="ckick">You are invited to the wedding of</p>
+        <div id="seal"><svg viewBox="-95 -95 190 190" aria-hidden="true"></svg></div>
+        <p class="cnames" id="cnames"></p>
+        <p class="cdate" id="cdate"></p>
+      </div>
+      <button id="openBtn" type="button"><span>Tap to open the curtains</span></button>
+    </div>
   </section>
 
-  <section id="blessing" class="sec velvet">
+  <section id="blessing" class="sec paper">
     <svg id="ganeshArt" class="ganesh rv" viewBox="440 150 200 200" aria-hidden="true"></svg>
     <p class="shlok rv" id="shlok"></p>
     <div class="orn rv" aria-hidden="true"></div>
     <p class="lede rv">With the blessings of the Almighty and our elders,<br>we joyfully invite you to celebrate the wedding of</p>
-    <h2 class="script big rv"><span class="foil" id="bB"></span></h2>
+    <h2 class="script big rv" id="bB"></h2>
     <p class="grand rv" id="bGrand"></p>
     <p class="with rv">with</p>
-    <h2 class="script big rv"><span class="foil" id="bG"></span></h2>
+    <h2 class="script big rv" id="bG"></h2>
     <svg id="monoArt" class="mono-art rv" viewBox="60 20 370 250" aria-hidden="true"></svg>
   </section>
 
-  <section id="union" class="sec night">
+  <section id="union" class="sec blush">
     <p class="kick rv">Saat Phere · Saat Vachan</p>
-    <h2 class="title rv"><span class="foil">Two souls, one journey</span></h2>
+    <h2 class="title rv">Two souls, one journey</h2>
     <div class="orn rv" aria-hidden="true"></div>
     <svg id="unionArt" class="union-art rv" viewBox="80 60 840 800" aria-hidden="true"></svg>
     <p class="lede rv">Around the sacred fire, seven steps and seven promises.<br>Come bless the beginning of forever.</p>
   </section>
 
-  <section id="countdown" class="sec velvet">
+  <section id="countdown" class="sec paper">
     <p class="kick rv">The celebrations begin in</p>
     <div class="cd rv">
       <div><b id="cdD">0</b><span>Days</span></div>
@@ -89,19 +86,19 @@
     <p class="cdDate rv" id="cdDate"></p>
   </section>
 
-  <section id="events" class="sec night">
+  <section id="events" class="sec sage">
     <p class="kick rv">Join us for</p>
-    <h2 class="title rv"><span class="foil">The Celebrations</span></h2>
+    <h2 class="title rv">The Celebrations</h2>
     <div class="orn rv" aria-hidden="true"></div>
     <div id="timeline"></div>
   </section>
 
-  <section id="venue" class="sec velvet">
+  <section id="venue" class="sec paper">
     <p class="kick rv">Where it all happens</p>
-    <h2 class="title rv"><span class="foil">The Venue</span></h2>
+    <h2 class="title rv">The Venue</h2>
     <div class="orn rv" aria-hidden="true"></div>
     <div class="vcard rv">
-      <svg id="venueArt" class="venue-art" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+      <svg id="venueArt" class="venue-art" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
       <div class="vbody">
         <h3 id="vName"></h3>
         <p id="vCity"></p>
@@ -110,9 +107,9 @@
     </div>
   </section>
 
-  <section id="rsvp" class="sec night" hidden>
+  <section id="rsvp" class="sec blush" hidden>
     <p class="kick rv">Kindly respond</p>
-    <h2 class="title rv"><span class="foil">RSVP</span></h2>
+    <h2 class="title rv">RSVP</h2>
     <div class="orn rv" aria-hidden="true"></div>
     <form id="rsvpForm" class="rsvp rv">
       <label>Your name<input id="rName" type="text" autocomplete="name" placeholder="Full name"></label>
@@ -123,9 +120,8 @@
     </form>
   </section>
 
-  <section id="closing" class="sec closing">
-    <svg id="closeArt" class="closeArt" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-    <canvas id="fw2" class="fx" aria-hidden="true"></canvas>
+  <section id="closing" class="closing">
+    <svg id="closeArt" class="closeArt" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
     <div class="closeTxt">
       <p class="kick rv">With love &amp; blessings</p>
       <h2 class="script big rv" id="cNames"></h2>
@@ -134,7 +130,7 @@
     </div>
   </section>
 </main>
-<canvas id="dust" aria-hidden="true"></canvas>
+<canvas id="petals" aria-hidden="true"></canvas>
 
 <script src="config.js"></script>
 <script src="app.js"></script>
