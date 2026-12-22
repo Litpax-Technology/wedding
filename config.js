@@ -2,7 +2,12 @@
 window.INVITE = {
   bride: "Kunika",
   groom: "Naman",
+  brideFull: "Kunika Goyal",
+  groomFull: "Naman Agarwal",
+  brideParents: ["D/o Mrs. Sunita & Mr. Rajesh Goyal"],
   brideGrand: ["Grand D/o Late Sh. Chhaganlal ji Goyal", "& Smt. Parmeshwari Devi"],
+  groomParents: ["S/o Mrs. Kshama & Mr. Gopi Chand Agarwal"],
+  groomGrand: ["Grand S/o Late Sh. Mohanlal ji Agrawal", "& Smt. Prem Devi"],
   hosts: "Together with their families",
   dates: "8 & 9 February 2027",
   days: "Monday & Tuesday",
