@@ -144,6 +144,8 @@ function balconyScene(W, opt = {}) {
   let s = `<rect width="${W}" height="${H}" fill="url(#sky)"/><circle cx="${cx}" cy="820" r="560" fill="url(#sun)"/>`;
   // clouds
   for (let i = 0; i < Math.ceil(W / 260); i++) { const x = R() * W, y = 180 + R() * 520, w = 120 + R() * 160; s += `<g class="cloud" style="--o:${f1(-R() * 60)}s" filter="url(#b14)" opacity=".85"><ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(w)}" ry="${f1(w * .22)}" fill="#fff"/><ellipse cx="${f1(x + w * .35)}" cy="${f1(y - w * .12)}" rx="${f1(w * .55)}" ry="${f1(w * .2)}" fill="#fff"/></g>` }
+  // gold glints
+  for (let i = 0; i < Math.ceil(W / 60); i++) { const x = f1(R() * W), y = f1(140 + R() * 760), sc = f1(.4 + R() * .7); s += `<path class="twk" style="--o:${f1(R() * 4)}s" transform="translate(${x} ${y}) scale(${sc})" d="M0 -12 L2.4 -2.4 L12 0 L2.4 2.4 L0 12 L-2.4 2.4 L-12 0 L-2.4 -2.4Z" fill="#fff6d8"/>` }
   // birds
   for (let i = 0; i < 4; i++) { const x = cx - 200 + R() * 420, y = 560 + R() * 160; s += `<path d="M${f1(x - 9)} ${f1(y)} q5 -6 9 0 q4 -6 9 0" stroke="#9a7480" stroke-width="1.6" fill="none"/>` }
   // mountains (3 layers)
@@ -315,6 +317,31 @@ function sealSvg() {
   return s + `<g transform="scale(.34) translate(-246 -152)">${NK('url(#MR)')}</g>`;
 }
 
+function floraTop(k) {
+  const R = rng(50 + k); let s = `<path d="M20 70 Q150 20 280 70" fill="none" stroke="#8aa070" stroke-width="1.4"/>`;
+  for (let i = 0; i < 22; i++) { const u = i / 21, x = 20 + 260 * u, y = 70 - Math.sin(u * Math.PI) * 33 + (R() - .5) * 8; s += leaf(x, y, R() * 360, .6 + R() * .4, LEAF[i % 4]) }
+  [[150, 36, 17, 'url(#roseG)'], [118, 42, 12, 'url(#roseP)'], [182, 42, 12, 'url(#roseP)'], [88, 52, 9, 'url(#roseG)'], [212, 52, 9, 'url(#roseG)'], [56, 62, 7, 'url(#roseP)'], [244, 62, 7, 'url(#roseP)']].forEach(([x, y, r, c]) => s += rose(x, y, r, c));
+  for (let i = 0; i < 6; i++) s += `<circle cx="${f1(60 + R() * 180)}" cy="${f1(30 + R() * 40)}" r="${f1(1.6 + R() * 1.4)}" fill="${R() < .5 ? '#c9b2dd' : '#fff'}"/>`;
+  return s;
+}
+function wedsSeal() {
+  let s = `<circle r="56" fill="url(#halo)"/><circle r="40" fill="#fff8f3" stroke="url(#G)" stroke-width="3"/><circle r="34" fill="none" stroke="#d9b25c" stroke-width=".8" stroke-dasharray="2 3"/>`;
+  for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 - Math.PI / 2; s += rose(Math.cos(a) * 44, Math.sin(a) * 44, 6.5, i % 2 ? 'url(#roseP)' : 'url(#roseG)') }
+  return s + `<text y="14" text-anchor="middle" style="font:400 44px 'Great Vibes',cursive" fill="url(#G)">&amp;</text>`;
+}
+function buildGarland() {
+  const svg = $('garland'), W = Math.max(320, Math.round(innerWidth)), R = rng(88); let s = '';
+  const sw = W < 600 ? 130 : 190, n = Math.ceil(W / sw);
+  for (let i = 0; i < n; i++) {
+    const a = i * W / n, b = (i + 1) * W / n, m = (a + b) / 2;
+    s += `<path d="M${f1(a)} 6 Q${f1(m)} 50 ${f1(b)} 6" fill="none" stroke="#8aa070" stroke-width="1.4"/>`;
+    for (let k = 0; k < 14; k++) { const u = k / 13, x = a + (b - a) * u, y = 6 + 44 * 4 * u * (1 - u) / 2 * 1.0; s += leaf(x, y + (R() - .5) * 6, R() * 360, .55 + R() * .35, LEAF[k % 4]) }
+    s += rose(m, 30, 9, 'url(#roseG)') + rose(m - (b - a) * .22, 24, 6.5, 'url(#roseP)') + rose(m + (b - a) * .22, 24, 6.5, 'url(#roseP)');
+    s += `<g class="swing" style="--o:${f1(i * .4)}s"><line x1="${f1(a)}" y1="6" x2="${f1(a)}" y2="44" stroke="#b8893a" stroke-width="1"/>${rose(a, 48, 6, 'url(#roseG)')}<circle cx="${f1(a)}" cy="60" r="2.4" fill="url(#G)"/></g>`;
+  }
+  svg.setAttribute('viewBox', `0 0 ${W} 70`); svg.innerHTML = s;
+}
+
 /* ---------- build ---------- */
 function gcal(e) {
   const [y, m, d] = e.iso.split('-').map(Number), [hh, mm] = e.start.split(':').map(Number);
@@ -339,8 +366,14 @@ function buildSite() {
   $('cdate').textContent = D.dates.toUpperCase();
   $('seal').firstElementChild.innerHTML = sealSvg();
   $('shlok').innerHTML = D.shlok.map(esc).join('<br>');
+  const sur = f => (f || '').split(' ').slice(1).join(' ').toUpperCase();
   $('bB').textContent = D.bride; $('bG').textContent = D.groom;
-  $('bGrand').innerHTML = D.brideGrand.map(esc).join('<br>');
+  $('bSur').textContent = sur(D.brideFull); $('gSur').textContent = sur(D.groomFull);
+  $('bPar').innerHTML = (D.brideParents || []).map(esc).join('<br>'); $('gPar').innerHTML = (D.groomParents || []).map(esc).join('<br>');
+  $('bGrand').innerHTML = (D.brideGrand || []).map(esc).join('<br>'); $('gGrand').innerHTML = (D.groomGrand || []).map(esc).join('<br>');
+  document.querySelectorAll('.pflora').forEach((sv, k) => sv.innerHTML = floraTop(k));
+  document.querySelector('.weds svg').innerHTML = wedsSeal();
+  buildGarland();
   $('monoArt').innerHTML = NK('url(#MR)');
   document.querySelectorAll('.orn').forEach(o => o.innerHTML = ornament());
   $('unionArt').innerHTML = unionArt();
@@ -371,7 +404,7 @@ function buildSite() {
 buildSite();
 function fitAll() { drawScene('heroArt', 3); drawScene('closeArt', 13) }
 fitAll();
-let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(fitAll, 200) });
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { fitAll(); buildGarland() }, 200) });
 
 /* ---------- falling petals ---------- */
 (() => {
